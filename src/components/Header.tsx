@@ -23,7 +23,7 @@ export function Header() {
 
   return (
     <header className="barra-superior">
-      <a className="marca" href="#inicio" aria-label="Motor Calendar, inicio">
+      <a className="marca" href="#inicio" aria-label="F1 Calendar, inicio">
         <Image src="/img/f1-logo-blanco.png" alt="Fórmula 1" width={773} height={256} priority />
         <span>
           CALENDAR<span className="marca-punto">.</span>
