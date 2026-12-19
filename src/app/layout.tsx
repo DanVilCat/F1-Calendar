@@ -12,7 +12,7 @@ import "./globals.css";
 import { IntroLoader } from "@/components/IntroLoader";
 
 export const metadata: Metadata = {
-  title: "Motor Calendar | Temporada 2027",
+  title: "F1 Calendar | Temporada 2027",
   description: "Horarios de toda la temporada 2027. Descubre el calendario de F1 y MotoGP.",
 };
 
