@@ -12,12 +12,12 @@
 
 html {
     scroll-behavior: smooth;
-    scrollbar-width: none;        
-    -ms-overflow-style: none;     
+    scrollbar-width: none;
+    -ms-overflow-style: none;
 }
 
 html::-webkit-scrollbar {
-    display: none;                
+    display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -239,55 +239,67 @@ h1 span {
     line-height: 10px;
 }
 
+.portada-degradado {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: clamp(220px, 38vh, 420px);
+    pointer-events: none;
+    background: linear-gradient(
+        to bottom,
+        rgba(13, 14, 20, 0) 0%,
+        rgba(13, 14, 20, .18) 22%,
+        rgba(13, 14, 20, .5) 48%,
+        rgba(13, 14, 20, .82) 74%,
+        #0d0e14 100%
+    );
+}
+
+.barra-superior,
+.contenido-portada,
+.pie-portada {
+    position: relative;
+    z-index: 1;
+}
+
 .pie-portada {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     min-height: 76px;
     padding: 0 4.1%;
-    border-top: 1px solid rgba(255,255,255,.18);
-    background: rgba(12,13,17,.24);
 }
 
-.pie-indicador,
 .pie-portada p {
-    color: #e5e5e6;
-    font-size: 9px;
+    margin: 0;
+    color: #d0d0d2;
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: 2px;
-}
-
-.pie-indicador {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.indicador-linea {
-    width: 26px;
-    height: 2px;
-    background: var(--rojo);
-}
-
-.pie-portada p {
-    color: #b8b8bd;
-}
-
-.pie-portada p span {
-    padding: 0 7px;
-    color: var(--rojo);
+    letter-spacing: 2.4px;
 }
 
 .scroll-arriba {
+    position: fixed;
+    right: clamp(16px, 2.4vw, 36px);
+    bottom: clamp(16px, 2.4vw, 32px);
+    z-index: 60;
     display: grid;
-    width: 34px;
-    height: 34px;
+    width: 46px;
+    height: 46px;
     place-items: center;
-    border: 1px solid rgba(255,255,255,.3);
+    border: 1px solid rgba(255,255,255,.38);
     border-radius: 50%;
+    background: rgba(17, 18, 23, .72);
+    backdrop-filter: blur(10px);
     color: white;
     text-decoration: none;
-    font-size: 16px;
+    font-size: 18px;
+    transition: background .2s, border-color .2s;
+}
+
+.scroll-arriba:hover {
+    background: var(--rojo);
+    border-color: var(--rojo);
 }
 
 @media (max-width: 700px) {
@@ -342,14 +354,10 @@ h1 span {
         letter-spacing: 1px;
     }
 
-    .pie-indicador {
-        font-size: 8px;
-        letter-spacing: 1px;
-    }
 
     .scroll-arriba {
-        width: 30px;
-        height: 30px;
+        width: 42px;
+        height: 42px;
     }
 }
 
@@ -363,9 +371,6 @@ h1 span {
         width: 50px;
     }
 
-    .pie-portada p {
-        display: none;
-    }
 }
 
 
@@ -451,7 +456,6 @@ html[data-intro="mostrar"] .intro-linea {
             rgba(255, 255, 255, .028) 119px
         ),
         #0d0e14;
-    border-top: 1px solid rgba(255, 255, 255, .08);
 }
 
 .circuitos-contenido {

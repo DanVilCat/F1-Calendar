@@ -29,20 +29,18 @@ export default function Home() {
           </div>
         </section>
 
+        <div className="portada-degradado" aria-hidden="true" />
+
         <footer className="pie-portada">
-          <div className="pie-indicador">
-            <span className="indicador-linea"></span> CALENDARIO 2027
-          </div>
-          <p>
-            PRÓXIMAMENTE <span>·</span> F1 &amp; MOTOGP
-          </p>
-          <a href="#inicio" className="scroll-arriba" aria-label="Volver arriba">
-            ↑
-          </a>
+          <p>F1 &amp; MOTOGP</p>
         </footer>
       </main>
 
       <CircuitsSection />
+
+      <a href="#inicio" className="scroll-arriba" aria-label="Volver arriba">
+        ↑
+      </a>
     </>
   );
 }

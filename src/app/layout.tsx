@@ -11,6 +11,7 @@ import "@fontsource/manrope/800.css";
 import "@fontsource/bebas-neue/400.css";
 import "./globals.css";
 import { IntroLoader } from "@/components/IntroLoader";
+import { SmoothScroll } from "@/components/SmoothScroll";
 
 export const metadata: Metadata = {
   title: "F1 Calendar | Temporada 2027",
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <IntroLoader />
+        <SmoothScroll />
         {children}
       </body>
     </html>
