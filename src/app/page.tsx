@@ -1,5 +1,6 @@
 import { Header } from "@/components/Header";
 import { CircuitsSection } from "@/components/CircuitsSection";
+import { BottomBar } from "@/components/BottomBar";
 
 export default function Home() {
   return (
@@ -30,13 +31,11 @@ export default function Home() {
         </section>
 
         <div className="portada-degradado" aria-hidden="true" />
-
-        <footer className="pie-portada">
-          <p>F1 &amp; MOTOGP</p>
-        </footer>
       </main>
 
       <CircuitsSection />
+
+      <BottomBar />
 
       <a href="#inicio" className="scroll-arriba" aria-label="Volver arriba">
         ↑
