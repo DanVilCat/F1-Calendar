@@ -18,8 +18,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#111217", colorScheme: "dark" };
 
-// Se ejecuta antes de pintar: solo primera visita y sin "reducir movimiento".
-const scriptIntro = `(function(){try{var v=localStorage.getItem('f1calendar:intro-vista');var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(!v&&!r){document.documentElement.setAttribute('data-intro','mostrar');}}catch(e){}})();`;
+
+const scriptIntro = `(function(){try{var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r){document.documentElement.setAttribute('data-intro','mostrar');}}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

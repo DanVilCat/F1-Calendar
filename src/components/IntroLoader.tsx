@@ -3,11 +3,9 @@
 import { useEffect } from "react";
 import Image from "next/image";
 
-const CLAVE = "f1calendar:intro-vista";
-
 /**
  * El script del <head> (layout.tsx) decide antes de pintar si se muestra.
- * Aquí solo se gestiona el cierre: guardar la marca y retirar el atributo.
+ * Aquí solo se gestiona el cierre: retirar el atributo.
  */
 export function IntroLoader() {
   useEffect(() => {
@@ -16,9 +14,6 @@ export function IntroLoader() {
 
     const intro = document.getElementById("intro");
     const terminar = () => {
-      try {
-        localStorage.setItem(CLAVE, "1");
-      } catch {}
       delete raiz.dataset.intro;
     };
     const alAcabar = (e: AnimationEvent) => {
