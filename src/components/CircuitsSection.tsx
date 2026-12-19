@@ -9,7 +9,7 @@ export function CircuitsSection() {
           <p className="etiqueta">
             <span></span> CALENDARIO 2027
           </p>
-          <h2 id="circuitos-titulo">24 circuitos,<br />una temporada.</h2>
+          <h2 id="circuitos-titulo">Temporada<br />2027</h2>
           <p className="circuitos-texto">
             Los horarios de cada sesión, en hora peninsular española, estarán en la ficha de cada circuito.
           </p>
