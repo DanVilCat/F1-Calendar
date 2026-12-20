@@ -1,0 +1,17 @@
+Imagen propia del mapa de cada circuito (opcional)
+==================================================
+
+Si dejas aquí un archivo con el slug del circuito, la página de ese circuito
+lo usará en lugar de la silueta generada. Formatos: svg, png o webp.
+
+  public/img/circuitos/bahrein.svg      -> /circuitos/bahrein
+  public/img/circuitos/espana.png       -> /circuitos/espana
+
+Recomendaciones:
+- Fondo transparente y trazo claro (blanco o gris claro): la página es oscura.
+- Proporción apaisada (por ejemplo 5:3).
+- Usa solo imágenes que tengas derecho a utilizar.
+
+Slugs: bahrein, arabia-saudi, australia, japon, china, miami, canada, monaco,
+portugal, gran-bretana, austria, belgica, hungria, italia, espana, azerbaiyan,
+turquia, singapur, estados-unidos, mexico, brasil, las-vegas, catar, abu-dabi.

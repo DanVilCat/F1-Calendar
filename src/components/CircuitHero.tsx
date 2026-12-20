@@ -1,12 +1,9 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { formatDateRange, type GrandPrix } from "@/data/calendar2027";
-import { TRACK_DETAIL_PATHS, TRACK_DETAIL_VIEWBOX } from "@/data/trackDetailPaths";
 
-/** Presentación a pantalla completa: nombre gigante, silueta roja, fechas y ronda. */
+/** Presentación a pantalla completa: nombre gigante, fechas y ronda. */
 export function CircuitHero({ gp }: { gp: GrandPrix }) {
-  const d = TRACK_DETAIL_PATHS[gp.trackId];
-
   return (
     <section className="hero-circuito" aria-labelledby="hero-titulo">
       <nav className="hero-migas" aria-label="Navegación">
@@ -31,11 +28,6 @@ export function CircuitHero({ gp }: { gp: GrandPrix }) {
           <span className="solo-lectores">Gran Premio de </span>
           {gp.name}
         </h1>
-        {d && (
-          <svg className="hero-pista" viewBox={TRACK_DETAIL_VIEWBOX} aria-hidden="true" focusable="false">
-            <path d={d} />
-          </svg>
-        )}
       </div>
 
       <a href="#informacion" className="hero-explorar">

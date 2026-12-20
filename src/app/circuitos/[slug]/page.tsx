@@ -56,7 +56,7 @@ export default async function CircuitPage({ params }: Props) {
           </header>
 
           <div className="mapa-contenedor">
-            <TrackMap trackId={gp.trackId} label={`Trazado del circuito ${gp.circuitName}`} />
+            <TrackMap slug={gp.slug} trackId={gp.trackId} label={`Trazado del circuito ${gp.circuitName}`} />
           </div>
 
           <section className="datos" aria-label="Datos del circuito">
