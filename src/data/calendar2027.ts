@@ -48,7 +48,7 @@ export const GRANDS_PRIX_2027: GrandPrix[] = [
   { round: 21, slug: "brasil", name: "Brasil", location: "São Paulo", circuitName: "Autódromo José Carlos Pace", start: "2027-11-05", end: "2027-11-07", sprint: true, trackId: "br-1940" },
   { round: 22, slug: "las-vegas", name: "Las Vegas", location: "Las Vegas", circuitName: "Las Vegas Strip Circuit", start: "2027-11-18", end: "2027-11-20", sprint: false, trackId: "us-2023" },
   { round: 23, slug: "catar", name: "Catar", location: "Lusail", circuitName: "Lusail International Circuit", start: "2027-12-03", end: "2027-12-05", sprint: true, trackId: "qa-2004" },
-  { round: 24, slug: "abu-dabi", name: "Abu Dabi", location: "Yas Marina", circuitName: "Yas Marina Circuit", start: "2027-12-10", end: "2027-12-12", sprint: true, trackId: "ae-2009" },
+  { round: 24, slug: "abu-dhabi", name: "Abu Dhabi", location: "Yas Marina", circuitName: "Yas Marina Circuit", start: "2027-12-10", end: "2027-12-12", sprint: true, trackId: "ae-2009" },
 ];
 
 const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
