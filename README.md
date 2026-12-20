@@ -1,6 +1,6 @@
 # F1-Calendar
 
-ortada de la temporada 2027 (F1 y MotoGP) hecha con Next.js (App Router) y TypeScript.
+Portada de la temporada 2027 (F1 y MotoGP) hecha con Next.js (App Router) y TypeScript.
 
 ## Requisitos
 
