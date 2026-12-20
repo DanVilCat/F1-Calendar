@@ -49,5 +49,7 @@ o abre el sitio en una ventana de incógnito.
 - Cada circuito con datos en `src/data/circuitDetails.ts` tiene su página en `/circuitos/<slug>` y su tarjeta enlazada. De momento solo `bahrein`.
 - Los horarios se guardan en hora local del circuito con su zona IANA y se convierten a `Europe/Madrid` (`src/lib/time.ts`). Si una sesión no tiene hora oficial, se pone `localTime: null` y se muestra como pendiente.
 - Fuente de Bahréin: formula1.com/en/racing/2027/bahrain y la tabla de la FIA.
-- Para añadir otro circuito: añade su entrada en `CIRCUIT_DETAILS`, su id en `DETAIL_IDS` de `scripts/generate-tracks.py` y ejecuta `python3 scripts/generate-tracks.py`.
+- Las siluetas grandes de los 24 circuitos ya están generadas (`src/data/trackDetailPaths.ts`, con `python3 scripts/generate-tracks.py`).
+- Para activar otro circuito basta con añadir su entrada en `CIRCUIT_DETAILS`: su tarjeta se enlaza y su página se genera sola.
+- Cada página tiene una presentación a pantalla completa (`CircuitHero`) y una pantalla de carga con el nombre del circuito (`CircuitLoader`).
 - Tests de la conversión horaria: `npm test`.

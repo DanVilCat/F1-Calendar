@@ -45,14 +45,14 @@ export function SmoothScroll() {
     };
     frame = requestAnimationFrame(bucle);
 
-    // Mientras se muestra la pantalla de carga, la página no debe moverse.
+    // Mientras se muestra una pantalla de carga, la página no debe moverse.
     const sincronizar = () => {
-      if (raiz.dataset.intro === "mostrar") lenis.stop();
+      if (raiz.dataset.intro === "mostrar" || raiz.dataset.carga) lenis.stop();
       else lenis.start();
     };
     sincronizar();
     const observador = new MutationObserver(sincronizar);
-    observador.observe(raiz, { attributes: true, attributeFilter: ["data-intro"] });
+    observador.observe(raiz, { attributes: true, attributeFilter: ["data-intro", "data-carga"] });
 
     return () => {
       observador.disconnect();

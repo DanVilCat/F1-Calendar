@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GRANDS_PRIX_2027, formatDateRange } from "@/data/calendar2027";
 import { CIRCUIT_DETAILS, resolveSessions } from "@/data/circuitDetails";
+import { CircuitHero } from "@/components/CircuitHero";
+import { CircuitLoader } from "@/components/CircuitLoader";
 import { TrackMap } from "@/components/TrackMap";
 import { ScheduleList } from "@/components/ScheduleList";
 
@@ -38,77 +39,73 @@ export default async function CircuitPage({ params }: Props) {
   const sessions = resolveSessions(detail);
 
   return (
-    <main className="detalle">
-      <div className="detalle-contenido">
-        <Link href="/#calendario" className="detalle-volver">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M15 6l-6 6 6 6" />
-          </svg>
-          CALENDARIO 2027
-        </Link>
+    <main>
+      <CircuitLoader nombre={gp.circuitName} />
+      <CircuitHero gp={gp} />
 
-        <header className="detalle-cabecera">
-          <p className="etiqueta">
-            <span></span> RONDA {gp.round}
-          </p>
-          <h1 className="detalle-titulo">Gran Premio de {gp.name}</h1>
-          <p className="detalle-sub">
-            {gp.circuitName}, {gp.location} · {formatDateRange(gp.start, gp.end)}
-            {gp.sprint ? " · Fin de semana Sprint" : ""}
-          </p>
-        </header>
+      <div className="detalle" id="informacion">
+        <div className="detalle-contenido">
+          <header className="detalle-cabecera">
+            <p className="etiqueta">
+              <span></span> {gp.circuitName.toUpperCase()}
+            </p>
+            <p className="detalle-sub">
+              {gp.location} · {formatDateRange(gp.start, gp.end)}
+              {gp.sprint ? " · Fin de semana Sprint" : ""}
+            </p>
+          </header>
 
-        <div className="mapa-contenedor">
-          <TrackMap trackId={gp.trackId} label={`Trazado del circuito ${gp.circuitName}`} />
+          <div className="mapa-contenedor">
+            <TrackMap trackId={gp.trackId} label={`Trazado del circuito ${gp.circuitName}`} />
+          </div>
+
+          <section className="datos" aria-label="Datos del circuito">
+            <div className="dato dato-circuito">
+              <span className="dato-etiqueta">CIRCUITO</span>
+              <span className="dato-valor">{gp.circuitName}</span>
+            </div>
+            <div className="dato">
+              <span className="dato-etiqueta">VUELTAS</span>
+              <span className="dato-valor">{detail.laps}</span>
+            </div>
+            <div className="dato">
+              <span className="dato-etiqueta">LONGITUD DE VUELTA</span>
+              <span className="dato-valor">{km.format(detail.lapLengthKm)} km</span>
+            </div>
+            <div className="dato">
+              <span className="dato-etiqueta">DISTANCIA DE CARRERA</span>
+              <span className="dato-valor">{km.format(detail.raceDistanceKm)} km</span>
+            </div>
+            <div className="dato">
+              <span className="dato-etiqueta">INFO DEL CIRCUITO</span>
+              <ul className="dato-lista">
+                <li>
+                  <span className="dato-punto" /> CURVAS <strong>{detail.corners}</strong>
+                </li>
+                <li>
+                  <span className="dato-punto" /> FORMATO <strong>{gp.sprint ? "SPRINT" : "ESTÁNDAR"}</strong>
+                </li>
+                <li>
+                  <span className="dato-punto" /> PRIMER GP <strong>{detail.firstGrandPrix}</strong>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <section className="horarios" aria-labelledby="horarios-titulo">
+            <h2 id="horarios-titulo" className="horarios-titulo">
+              Horarios del fin de semana
+            </h2>
+            <p className="horarios-nota">Hora peninsular española. Se ajusta sola al horario de verano e invierno.</p>
+
+            <ScheduleList sessions={sessions} />
+
+            <p className="horarios-fuente">
+              Fuente: {detail.source}. Comprobado el {fechaCorta.format(new Date(`${detail.checkedAt}T00:00:00Z`))}. Los
+              horarios pueden cambiar: consulta siempre la información oficial.
+            </p>
+          </section>
         </div>
-
-        <section className="datos" aria-label="Datos del circuito">
-          <div className="dato dato-circuito">
-            <span className="dato-etiqueta">CIRCUITO</span>
-            <span className="dato-valor">{gp.circuitName}</span>
-          </div>
-          <div className="dato">
-            <span className="dato-etiqueta">VUELTAS</span>
-            <span className="dato-valor">{detail.laps}</span>
-          </div>
-          <div className="dato">
-            <span className="dato-etiqueta">LONGITUD DE VUELTA</span>
-            <span className="dato-valor">{km.format(detail.lapLengthKm)} km</span>
-          </div>
-          <div className="dato">
-            <span className="dato-etiqueta">DISTANCIA DE CARRERA</span>
-            <span className="dato-valor">{km.format(detail.raceDistanceKm)} km</span>
-          </div>
-          <div className="dato">
-            <span className="dato-etiqueta">INFO DEL CIRCUITO</span>
-            <ul className="dato-lista">
-              <li>
-                <span className="dato-punto" /> CURVAS <strong>{detail.corners}</strong>
-              </li>
-              <li>
-                <span className="dato-punto" /> FORMATO <strong>{gp.sprint ? "SPRINT" : "ESTÁNDAR"}</strong>
-              </li>
-              <li>
-                <span className="dato-punto" /> PRIMER GP <strong>{detail.firstGrandPrix}</strong>
-              </li>
-            </ul>
-          </div>
-        </section>
-
-        <section className="horarios" aria-labelledby="horarios-titulo">
-          <h2 id="horarios-titulo" className="horarios-titulo">
-            Horarios del fin de semana
-          </h2>
-          <p className="horarios-nota">Hora peninsular española. Se ajusta sola al horario de verano e invierno.</p>
-
-          <ScheduleList sessions={sessions} />
-
-          <p className="horarios-fuente">
-            Fuente: {detail.source}. Comprobado el{" "}
-            {fechaCorta.format(new Date(`${detail.checkedAt}T00:00:00Z`))}. Los horarios pueden cambiar:
-            consulta siempre la información oficial.
-          </p>
-        </section>
       </div>
     </main>
   );

@@ -499,6 +499,35 @@ html[data-intro="mostrar"] #intro {
     animation: intro-salida .9s ease-in-out 1.45s forwards;
 }
 
+.intro-bloque {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+}
+
+.intro-nombre,
+.carga-nombre {
+    margin: 0;
+    color: #fff;
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    line-height: 1.4;
+    text-align: center;
+    text-transform: uppercase;
+    opacity: 0;
+}
+
+html[data-intro="mostrar"] .intro-nombre {
+    animation: intro-nombre .6s ease .45s forwards;
+}
+
+.intro-con-nombre .intro-linea {
+    margin-top: calc(var(--logo-ancho) * .1656 + 48px);
+}
+
 .intro-logo {
     display: block;
     width: var(--logo-ancho);
@@ -527,6 +556,10 @@ html[data-intro="mostrar"] .intro-logo {
 
 html[data-intro="mostrar"] .intro-linea {
     animation: intro-linea .55s cubic-bezier(.7, 0, .2, 1) .8s forwards;
+}
+
+@keyframes intro-nombre {
+    to { opacity: 1; }
 }
 
 @keyframes intro-logo {
@@ -798,8 +831,7 @@ html[data-intro="mostrar"] .intro-linea {
 
 /* ---------- Página de circuito ---------- */
 .detalle {
-    min-height: 100vh;
-    padding: 150px 4.1% 140px;
+    padding: 120px 4.1% 140px;
     background:
         repeating-linear-gradient(
             102deg,
@@ -833,7 +865,7 @@ html[data-intro="mostrar"] .intro-linea {
 }
 
 .detalle-cabecera {
-    margin-top: 36px;
+    margin: 0;
 }
 
 .detalle-titulo {
@@ -846,7 +878,7 @@ html[data-intro="mostrar"] .intro-linea {
 }
 
 .detalle-sub {
-    margin: 16px 0 0;
+    margin: 0;
     color: var(--gris);
     font-size: 16px;
     line-height: 1.6;
@@ -854,7 +886,7 @@ html[data-intro="mostrar"] .intro-linea {
 
 .mapa-contenedor {
     max-width: 900px;
-    margin: 56px auto 0;
+    margin: 40px auto 0;
 }
 
 .mapa {
@@ -1058,7 +1090,7 @@ html[data-intro="mostrar"] .intro-linea {
 
 @media (max-width: 700px) {
     .detalle {
-        padding: 120px 22px 120px;
+        padding: 90px 22px 120px;
     }
 
     .mapa-contenedor {
@@ -1096,6 +1128,239 @@ html[data-intro="mostrar"] .intro-linea {
 
 @media (prefers-reduced-motion: reduce) {
     .pagina-entrada {
+        animation: none;
+    }
+}
+
+
+/* ---------- Pantalla de carga al entrar en un circuito ---------- */
+html[data-carga] {
+    overflow: hidden;
+}
+
+.carga-circuito {
+    --logo-ancho: clamp(180px, 28vw, 340px);
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #000;
+    animation: intro-salida .9s ease-in-out 1.45s forwards;
+}
+
+.carga-bloque {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+}
+
+.carga-logo {
+    display: block;
+    width: var(--logo-ancho);
+    height: auto;
+    opacity: 0;
+    transform: scale(.92);
+    animation:
+        intro-logo .7s cubic-bezier(.22, 1, .36, 1) .15s forwards,
+        intro-logo-salida .9s ease-in-out 1.45s forwards;
+}
+
+.carga-nombre {
+    animation: intro-nombre .6s ease .45s forwards;
+}
+
+.carga-linea {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 3px;
+    margin-top: calc(var(--logo-ancho) * .1656 + 48px);
+    background: #fff;
+    transform: scaleX(0);
+    transform-origin: center;
+    animation: intro-linea .55s cubic-bezier(.7, 0, .2, 1) .8s forwards;
+}
+
+/* ---------- Presentación del circuito ---------- */
+.solo-lectores {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.hero-circuito {
+    position: relative;
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 130px 4.1% 110px;
+    overflow: hidden;
+    background:
+        repeating-linear-gradient(
+            102deg,
+            transparent 0,
+            transparent 118px,
+            rgba(255, 255, 255, .028) 118px,
+            rgba(255, 255, 255, .028) 119px
+        ),
+        #0d0e14;
+}
+
+.hero-migas {
+    position: absolute;
+    top: 82px;
+    left: 22px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: #e5e5e6;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+}
+
+.hero-migas-volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: inherit;
+    text-decoration: none;
+    transition: color .2s;
+}
+
+.hero-migas-volver:hover {
+    color: var(--rojo);
+}
+
+.hero-migas-sep {
+    width: 1px;
+    height: 18px;
+    background: rgba(255, 255, 255, .5);
+    transform: skewX(-18deg);
+}
+
+.hero-fila {
+    display: flex;
+    width: min(1000px, 90vw);
+    align-items: center;
+    gap: 24px;
+    color: #f0f0f0;
+    font-size: clamp(15px, 1.4vw, 21px);
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.hero-linea {
+    height: 1px;
+    flex: 1;
+    background: rgba(255, 255, 255, .5);
+}
+
+.hero-escena {
+    position: relative;
+    display: grid;
+    width: min(1000px, 90vw, calc(56vh * 5 / 3));
+    margin-top: 6px;
+    place-items: center;
+}
+
+.hero-nombre {
+    z-index: 1;
+    grid-area: 1 / 1;
+    margin: 0;
+    color: #f5f5f3;
+    font-family: 'Bebas Neue', 'Manrope', sans-serif;
+    font-size: min(26vw, 340px, calc(165vw / var(--n)), 62vh);
+    font-weight: 400;
+    line-height: .8;
+    letter-spacing: .5px;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.hero-pista {
+    z-index: 2;
+    grid-area: 1 / 1;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.hero-pista path {
+    fill: none;
+    stroke: var(--rojo);
+    stroke-width: 14;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.hero-explorar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin-top: 26px;
+    color: #e5e5e6;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    transition: color .2s;
+}
+
+.hero-explorar:hover {
+    color: #fff;
+}
+
+.hero-explorar::after {
+    width: 1px;
+    height: 34px;
+    content: "";
+    background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,.9));
+    transform-origin: top;
+    animation: hero-explorar 1.9s ease-in-out infinite;
+}
+
+@keyframes hero-explorar {
+    0% { transform: scaleY(0); opacity: 1; }
+    60% { transform: scaleY(1); opacity: 1; }
+    100% { transform: scaleY(1); opacity: 0; }
+}
+
+@media (min-width: 1000px) {
+    .hero-migas {
+        top: 0;
+        right: 4.1%;
+        left: auto;
+        height: 88px;
+    }
+}
+
+@media (max-width: 700px) {
+    .hero-circuito {
+        padding: 150px 22px 100px;
+    }
+
+    .hero-fila {
+        gap: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-explorar::after {
         animation: none;
     }
 }

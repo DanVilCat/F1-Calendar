@@ -20,9 +20,8 @@ OUT = "src/data/trackPaths.ts"
 OUT_DETAIL = "src/data/trackDetailPaths.ts"
 W, H, PAD = 120, 80, 5
 
-# Tamaño de la silueta grande y circuitos que ya tienen página propia.
+# Tamaño de la silueta grande (se genera para los 24 circuitos).
 DW, DH, DPAD = 800, 480, 36
-DETAIL_IDS = ["bh-2002"]
 
 # Identificadores del repositorio de trazados para los 24 circuitos de 2027.
 IDS = [
@@ -124,12 +123,12 @@ def main():
         "",
         "export const TRACK_DETAIL_PATHS: Record<string, string> = {",
     ]
-    for cid in DETAIL_IDS:
+    for cid in IDS:
         d = build(by_id[cid]["geometry"]["coordinates"], DW, DH, DPAD, eps=0.9, decimals=1)
         detail.append(f'  "{cid}": "{d}",')
     detail.append("};")
     open(OUT_DETAIL, "w", encoding="utf-8").write("\n".join(detail) + "\n")
-    print("escrito", OUT_DETAIL, len(DETAIL_IDS), "circuitos")
+    print("escrito", OUT_DETAIL, len(IDS), "circuitos")
 
 
 if __name__ == "__main__":
