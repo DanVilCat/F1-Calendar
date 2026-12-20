@@ -53,7 +53,7 @@ export function BottomBar() {
           <span className="indicador-linea"></span> CALENDARIO 2027
         </a>
         <p>
-          PRÓXIMAMENTE <span>·</span> F1 &amp; MOTOGP
+          NEW SEASON <span>·</span> F1 &amp; MOTOGP
         </p>
         <span aria-hidden="true" />
       </div>
