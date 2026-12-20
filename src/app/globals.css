@@ -1,4 +1,5 @@
 :root {
+    --alto-barra: 76px;
     color-scheme: dark;
     --fondo: #111217;
     --blanco: #f5f5f3;
@@ -79,7 +80,13 @@ body {
     padding: 0 4.1%;
     border-bottom: 1px solid transparent;
     background: transparent;
-    transition: background-color .3s ease, border-color .3s ease;
+    transition: background-color .3s ease, border-color .3s ease, opacity .35s ease, visibility .35s ease;
+}
+
+.barra-superior-oculta {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
 }
 
 .barra-con-fondo {
@@ -265,7 +272,7 @@ h1 span {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    min-height: 76px;
+    min-height: var(--alto-barra);
     padding: 0 4.1%;
     border-top: 1px solid rgba(255,255,255,.18);
     background: rgba(13, 14, 20, .8);
@@ -321,11 +328,33 @@ h1 span {
     border: 1px solid rgba(255,255,255,.38);
     border-radius: 50%;
     background: rgba(17, 18, 23, .72);
+    -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     color: white;
     text-decoration: none;
     font-size: 18px;
-    transition: background .2s, border-color .2s;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition:
+        opacity .3s ease,
+        visibility .3s ease,
+        transform .45s cubic-bezier(.22, 1, .36, 1),
+        background .2s,
+        border-color .2s;
+}
+
+.scroll-arriba-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+/* Con la barra inferior visible, el botón se coloca justo encima de ella. */
+.scroll-arriba-visible.scroll-arriba-sobre-barra {
+    transform: translateY(calc(-1 * var(--alto-barra)));
 }
 
 .scroll-arriba:hover {
@@ -399,8 +428,11 @@ h1 span {
         font-size: 14px;
     }
 
+    :root {
+        --alto-barra: 65px;
+    }
+
     .barra-inferior {
-        min-height: 65px;
         padding: 0 22px;
     }
 
@@ -732,7 +764,9 @@ html[data-intro="mostrar"] .intro-linea {
         transform: none;
     }
 
-    .barra-inferior {
+    .barra-inferior,
+    .barra-superior,
+    .scroll-arriba {
         transition: none;
     }
 }

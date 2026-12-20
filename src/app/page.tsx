@@ -5,9 +5,9 @@ import { BottomBar } from "@/components/BottomBar";
 export default function Home() {
   return (
     <>
-      <main className="portada" id="inicio">
-        <Header />
+      <Header />
 
+      <main className="portada" id="inicio">
         <section className="contenido-portada">
           <div className="texto-portada">
             <p className="etiqueta">
@@ -36,10 +36,6 @@ export default function Home() {
       <CircuitsSection />
 
       <BottomBar />
-
-      <a href="#inicio" className="scroll-arriba" aria-label="Volver arriba">
-        ↑
-      </a>
     </>
   );
 }
