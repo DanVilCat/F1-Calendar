@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { irA } from "./SmoothScroll";
 
 /**
  * Barra inferior fija + botón de volver arriba.
@@ -11,6 +14,7 @@ import { useEffect, useState } from "react";
 export function BottomBar() {
   const [barraOculta, setBarraOculta] = useState(false);
   const [botonVisible, setBotonVisible] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     let ultimo = window.scrollY;
@@ -49,23 +53,33 @@ export function BottomBar() {
   return (
     <>
       <div className={`barra-inferior${barraOculta ? " barra-oculta" : ""}`} inert={barraOculta}>
-        <a className="pie-indicador" href="#calendario">
+        <Link
+          className="pie-indicador"
+          href="/#calendario"
+          onClick={(e) => {
+            if (pathname === "/") {
+              e.preventDefault();
+              irA("#calendario");
+            }
+          }}
+        >
           <span className="indicador-linea"></span> CALENDARIO 2027
-        </a>
+        </Link>
         <p>
           NEW SEASON <span>·</span> F1 &amp; MOTOGP
         </p>
         <span aria-hidden="true" />
       </div>
 
-      <a
-        href="#inicio"
+      <button
+        type="button"
         aria-label="Volver arriba"
         inert={!botonVisible}
+        onClick={() => irA(0)}
         className={`scroll-arriba${botonVisible ? " scroll-arriba-visible" : ""}${barraOculta ? "" : " scroll-arriba-sobre-barra"}`}
       >
         ↑
-      </a>
+      </button>
     </>
   );
 }

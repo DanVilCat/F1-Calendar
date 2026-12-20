@@ -43,3 +43,11 @@ o abre el sitio en una ventana de incógnito.
 - Rondas y fechas 2027: `src/data/calendar2027.ts` (fuente: https://www.formula1.com/en/racing/2027).
 - Siluetas: `src/data/trackPaths.ts`, generado con `python3 scripts/generate-tracks.py`.
   Trazados de https://github.com/bacinger/f1-circuits (licencia MIT, datos no oficiales).
+
+## Páginas de circuito
+
+- Cada circuito con datos en `src/data/circuitDetails.ts` tiene su página en `/circuitos/<slug>` y su tarjeta enlazada. De momento solo `bahrein`.
+- Los horarios se guardan en hora local del circuito con su zona IANA y se convierten a `Europe/Madrid` (`src/lib/time.ts`). Si una sesión no tiene hora oficial, se pone `localTime: null` y se muestra como pendiente.
+- Fuente de Bahréin: formula1.com/en/racing/2027/bahrain y la tabla de la FIA.
+- Para añadir otro circuito: añade su entrada en `CIRCUIT_DETAILS`, su id en `DETAIL_IDS` de `scripts/generate-tracks.py` y ejecuta `python3 scripts/generate-tracks.py`.
+- Tests de la conversión horaria: `npm test`.

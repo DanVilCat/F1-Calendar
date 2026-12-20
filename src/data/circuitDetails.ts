@@ -1,0 +1,83 @@
+import { zonedTimeToUtc } from "../lib/time";
+
+/**
+ * Información detallada de cada circuito y horarios del fin de semana.
+ *
+ * Los horarios se guardan en HORA LOCAL DEL CIRCUITO junto a su zona IANA y se
+ * convierten a hora peninsular española al mostrarse (ver src/lib/time.ts).
+ * Una sesión con `localTime: null` aún no tiene horario oficial: se muestra como
+ * "pendiente de confirmación". Nunca se inventan horarios.
+ */
+
+export type SessionKind = "FP1" | "FP2" | "FP3" | "SPRINT_QUALIFYING" | "SPRINT" | "QUALIFYING" | "RACE";
+
+export const SESSION_LABELS: Record<SessionKind, string> = {
+  FP1: "Libres 1",
+  FP2: "Libres 2",
+  FP3: "Libres 3",
+  SPRINT_QUALIFYING: "Clasificación Sprint",
+  SPRINT: "Carrera Sprint",
+  QUALIFYING: "Clasificación",
+  RACE: "Carrera",
+};
+
+export interface SessionSchedule {
+  kind: SessionKind;
+  /** Fecha local del circuito (AAAA-MM-DD). */
+  localDate: string;
+  /** Hora local del circuito (HH:mm) o null si está pendiente de confirmar. */
+  localTime: string | null;
+}
+
+export interface CircuitDetail {
+  /** Debe coincidir con el slug de calendar2027.ts. */
+  slug: string;
+  /** Zona horaria IANA del circuito. */
+  timeZone: string;
+  laps: number;
+  lapLengthKm: number;
+  raceDistanceKm: number;
+  corners: number;
+  firstGrandPrix: number;
+  sessions: SessionSchedule[];
+  /** Procedencia y fecha de la última comprobación de los datos. */
+  source: string;
+  checkedAt: string;
+}
+
+export const CIRCUIT_DETAILS: Record<string, CircuitDetail> = {
+  bahrein: {
+    slug: "bahrein",
+    timeZone: "Asia/Bahrain",
+    laps: 57,
+    lapLengthKm: 5.412,
+    raceDistanceKm: 308.238,
+    corners: 15,
+    firstGrandPrix: 2004,
+    sessions: [
+      { kind: "FP1", localDate: "2027-03-12", localTime: "14:30" },
+      { kind: "SPRINT_QUALIFYING", localDate: "2027-03-12", localTime: "18:30" },
+      { kind: "SPRINT", localDate: "2027-03-13", localTime: "15:00" },
+      { kind: "QUALIFYING", localDate: "2027-03-13", localTime: "19:00" },
+      { kind: "RACE", localDate: "2027-03-14", localTime: "18:00" },
+    ],
+    source: "Formula1.com y FIA",
+    checkedAt: "2026-12-20",
+  },
+};
+
+export interface ResolvedSession {
+  kind: SessionKind;
+  label: string;
+  /** Instante UTC real de inicio, o null si está pendiente de confirmar. */
+  startsAt: Date | null;
+}
+
+/** Convierte los horarios locales del circuito a instantes UTC reales. */
+export function resolveSessions(detail: CircuitDetail): ResolvedSession[] {
+  return detail.sessions.map((s) => ({
+    kind: s.kind,
+    label: SESSION_LABELS[s.kind],
+    startsAt: s.localTime ? zonedTimeToUtc(s.localDate, s.localTime, detail.timeZone) : null,
+  }));
+}

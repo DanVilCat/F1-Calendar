@@ -12,9 +12,11 @@ import "@fontsource/bebas-neue/400.css";
 import "./globals.css";
 import { IntroLoader } from "@/components/IntroLoader";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { Header } from "@/components/Header";
+import { BottomBar } from "@/components/BottomBar";
 
 export const metadata: Metadata = {
-  title: "F1 Calendar | Temporada 2027",
+  title: { default: "F1 Calendar | Temporada 2027", template: "%s | F1 Calendar" },
   description: "Horarios de toda la temporada 2027. Descubre el calendario de F1 y MotoGP.",
 };
 
@@ -32,7 +34,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <IntroLoader />
         <SmoothScroll />
+        <Header />
         {children}
+        <BottomBar />
       </body>
     </html>
   );

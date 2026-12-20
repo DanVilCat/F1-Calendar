@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """
-Genera src/data/trackPaths.ts con la silueta SVG de cada circuito.
+Genera las siluetas SVG de los circuitos:
+  - src/data/trackPaths.ts        (siluetas pequeñas de las tarjetas, 24 circuitos)
+  - src/data/trackDetailPaths.ts  (siluetas grandes de las páginas de circuito)
 
 Fuente de los trazados: https://github.com/bacinger/f1-circuits (licencia MIT,
 datos no oficiales). Descarga el GeoJSON, lo proyecta, lo simplifica y lo
@@ -15,7 +17,12 @@ import urllib.request
 
 URL = "https://raw.githubusercontent.com/bacinger/f1-circuits/master/f1-circuits.geojson"
 OUT = "src/data/trackPaths.ts"
+OUT_DETAIL = "src/data/trackDetailPaths.ts"
 W, H, PAD = 120, 80, 5
+
+# Tamaño de la silueta grande y circuitos que ya tienen página propia.
+DW, DH, DPAD = 800, 480, 36
+DETAIL_IDS = ["bh-2002"]
 
 # Identificadores del repositorio de trazados para los 24 circuitos de 2027.
 IDS = [
@@ -44,23 +51,24 @@ def rdp(points, eps):
     return [points[0], points[-1]]
 
 
-def catmull_path(pts, closed):
+def catmull_path(pts, closed, decimals=1):
     n = len(pts)
 
     def p(i):
         return pts[i % n] if closed else pts[max(0, min(n - 1, i))]
 
-    d = f"M{pts[0][0]:.1f} {pts[0][1]:.1f}"
+    f = lambda v: f"{v:.{decimals}f}"
+    d = f"M{f(pts[0][0])} {f(pts[0][1])}"
     segs = n if closed else n - 1
     for i in range(segs):
         p0, p1, p2, p3 = p(i - 1), p(i), p(i + 1), p(i + 2)
         c1 = (p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6)
         c2 = (p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6)
-        d += f"C{c1[0]:.1f} {c1[1]:.1f} {c2[0]:.1f} {c2[1]:.1f} {p2[0]:.1f} {p2[1]:.1f}"
+        d += f"C{f(c1[0])} {f(c1[1])} {f(c2[0])} {f(c2[1])} {f(p2[0])} {f(p2[1])}"
     return d + ("Z" if closed else "")
 
 
-def build(coords):
+def build(coords, w=W, h=H, pad=PAD, eps=0.22, decimals=1):
     lat0 = sum(c[1] for c in coords) / len(coords)
     k = math.cos(math.radians(lat0))
     pts = [(lon * k, -lat) for lon, lat in coords]
@@ -80,14 +88,14 @@ def build(coords):
     if closed:
         pts = pts[:-1]
 
-    s = min((W - 2 * PAD) / (x1 - x0), (H - 2 * PAD) / (y1 - y0))
-    ox = (W - (x1 - x0) * s) / 2
-    oy = (H - (y1 - y0) * s) / 2
+    s = min((w - 2 * pad) / (x1 - x0), (h - 2 * pad) / (y1 - y0))
+    ox = (w - (x1 - x0) * s) / 2
+    oy = (h - (y1 - y0) * s) / 2
     pts = [((x - x0) * s + ox, (y - y0) * s + oy) for x, y in pts]
-    pts = rdp(pts + ([pts[0]] if closed else []), 0.22)
+    pts = rdp(pts + ([pts[0]] if closed else []), eps)
     if closed:
         pts = pts[:-1]
-    return catmull_path(pts, closed)
+    return catmull_path(pts, closed, decimals)
 
 
 def main():
@@ -107,6 +115,21 @@ def main():
     lines.append("};")
     open(OUT, "w", encoding="utf-8").write("\n".join(lines) + "\n")
     print("escrito", OUT, len(IDS), "circuitos")
+
+    detail = [
+        "// Archivo generado por scripts/generate-tracks.py. No editar a mano.",
+        "// Trazados: https://github.com/bacinger/f1-circuits (MIT, datos no oficiales).",
+        "",
+        f'export const TRACK_DETAIL_VIEWBOX = "0 0 {DW} {DH}";',
+        "",
+        "export const TRACK_DETAIL_PATHS: Record<string, string> = {",
+    ]
+    for cid in DETAIL_IDS:
+        d = build(by_id[cid]["geometry"]["coordinates"], DW, DH, DPAD, eps=0.9, decimals=1)
+        detail.append(f'  "{cid}": "{d}",')
+    detail.append("};")
+    open(OUT_DETAIL, "w", encoding="utf-8").write("\n".join(detail) + "\n")
+    print("escrito", OUT_DETAIL, len(DETAIL_IDS), "circuitos")
 
 
 if __name__ == "__main__":

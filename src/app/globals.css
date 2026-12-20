@@ -330,9 +330,12 @@ h1 span {
     background: rgba(17, 18, 23, .72);
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
+    padding: 0;
     color: white;
     text-decoration: none;
+    font-family: inherit;
     font-size: 18px;
+    cursor: pointer;
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -626,7 +629,17 @@ html[data-intro="mostrar"] .intro-linea {
     transition: transform .25s ease, border-color .25s ease, background .25s ease;
 }
 
-.circuito:hover {
+.circuito-enlace {
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.circuito-enlace:focus-visible {
+    outline-offset: 4px;
+}
+
+.circuito-enlace:hover {
     transform: translateY(-4px);
     border-color: rgba(255, 255, 255, .22);
     background: #1e1f2b;
@@ -655,7 +668,7 @@ html[data-intro="mostrar"] .intro-linea {
     transition: stroke .25s ease;
 }
 
-.circuito:hover .silueta path {
+.circuito-enlace:hover .silueta path {
     stroke: var(--rojo);
 }
 
@@ -728,7 +741,7 @@ html[data-intro="mostrar"] .intro-linea {
     transition: transform .25s ease, color .25s ease;
 }
 
-.circuito:hover .circuito-flecha {
+.circuito-enlace:hover .circuito-flecha {
     color: #fff;
     transform: translateX(4px);
 }
@@ -759,8 +772,7 @@ html[data-intro="mostrar"] .intro-linea {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .circuito,
-    .circuito:hover {
+    .circuito-enlace:hover {
         transform: none;
     }
 
@@ -768,5 +780,322 @@ html[data-intro="mostrar"] .intro-linea {
     .barra-superior,
     .scroll-arriba {
         transition: none;
+    }
+}
+
+
+/* ---------- Transición entre páginas ---------- */
+.pagina-entrada {
+    animation: pagina-entrada .5s ease backwards;
+}
+
+@keyframes pagina-entrada {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+}
+
+/* ---------- Página de circuito ---------- */
+.detalle {
+    min-height: 100vh;
+    padding: 150px 4.1% 140px;
+    background:
+        repeating-linear-gradient(
+            102deg,
+            transparent 0,
+            transparent 118px,
+            rgba(255, 255, 255, .028) 118px,
+            rgba(255, 255, 255, .028) 119px
+        ),
+        #0d0e14;
+}
+
+.detalle-contenido {
+    max-width: 1560px;
+    margin: 0 auto;
+}
+
+.detalle-volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--gris);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    transition: color .2s;
+}
+
+.detalle-volver:hover {
+    color: #fff;
+}
+
+.detalle-cabecera {
+    margin-top: 36px;
+}
+
+.detalle-titulo {
+    margin: 0;
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(36px, 4.6vw, 64px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -2.5px;
+}
+
+.detalle-sub {
+    margin: 16px 0 0;
+    color: var(--gris);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.mapa-contenedor {
+    max-width: 900px;
+    margin: 56px auto 0;
+}
+
+.mapa {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.mapa-borde,
+.mapa-pista {
+    fill: none;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.mapa-borde {
+    stroke: #2c2d3a;
+    stroke-width: 20;
+}
+
+.mapa-pista {
+    stroke: #c9cad3;
+    stroke-width: 12;
+}
+
+.datos {
+    display: grid;
+    grid-template-columns: 1.7fr .7fr 1fr 1.1fr 1.1fr;
+    gap: 32px;
+    margin-top: 72px;
+}
+
+.dato {
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, .4);
+}
+
+.dato-etiqueta {
+    display: block;
+    color: #d5d5d8;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+.dato-valor {
+    display: block;
+    margin-top: 26px;
+    font-family: 'Bebas Neue', 'Manrope', sans-serif;
+    font-size: clamp(44px, 4.4vw, 72px);
+    font-weight: 400;
+    line-height: .95;
+    text-transform: uppercase;
+}
+
+.dato-lista {
+    margin: 22px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.dato-lista li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 7px 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.dato-lista strong {
+    margin-left: auto;
+    color: #fff;
+    font-weight: 800;
+}
+
+.dato-punto {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--rojo);
+}
+
+.horarios {
+    margin-top: 120px;
+}
+
+.horarios-titulo {
+    margin: 0;
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(30px, 3.6vw, 48px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -2px;
+}
+
+.horarios-nota {
+    margin: 14px 0 44px;
+    color: var(--gris);
+    font-size: 15px;
+}
+
+.horario-dia {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 32px;
+    padding: 30px 0;
+    border-top: 1px solid rgba(255, 255, 255, .16);
+}
+
+.horario-dia-titulo {
+    margin: 0;
+    font-family: 'Bebas Neue', 'Manrope', sans-serif;
+    font-size: 46px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: .5px;
+}
+
+.horario-dia-titulo span {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--gris);
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.horario-lista {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.horario-fila {
+    display: grid;
+    grid-template-columns: 150px 1fr auto;
+    align-items: baseline;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+
+.horario-fila:first-child {
+    padding-top: 0;
+}
+
+.horario-fila:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.horario-hora {
+    font-family: 'Bebas Neue', 'Manrope', sans-serif;
+    font-size: 48px;
+    line-height: 1;
+    letter-spacing: 1px;
+    font-variant-numeric: tabular-nums;
+}
+
+.horario-hora-pendiente {
+    color: #5d5e69;
+}
+
+.horario-nombre {
+    font-size: 18px;
+}
+
+.horario-zona {
+    color: var(--gris);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+.es-carrera .horario-hora,
+.es-carrera .horario-nombre {
+    color: var(--rojo);
+}
+
+.horarios-fuente {
+    max-width: 640px;
+    margin: 40px 0 0;
+    color: #8a8a90;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+@media (max-width: 1100px) {
+    .datos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dato-circuito {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 700px) {
+    .detalle {
+        padding: 120px 22px 120px;
+    }
+
+    .mapa-contenedor {
+        margin-top: 40px;
+    }
+
+    .datos {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        margin-top: 56px;
+    }
+
+    .horarios {
+        margin-top: 90px;
+    }
+
+    .horario-dia {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .horario-fila {
+        grid-template-columns: 96px 1fr auto;
+        gap: 12px;
+    }
+
+    .horario-hora {
+        font-size: 40px;
+    }
+
+    .horario-nombre {
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pagina-entrada {
+        animation: none;
     }
 }

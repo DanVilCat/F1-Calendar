@@ -1,12 +1,8 @@
-import { Header } from "@/components/Header";
 import { CircuitsSection } from "@/components/CircuitsSection";
-import { BottomBar } from "@/components/BottomBar";
 
 export default function Home() {
   return (
     <>
-      <Header />
-
       <main className="portada" id="inicio">
         <section className="contenido-portada">
           <div className="texto-portada">
@@ -34,8 +30,6 @@ export default function Home() {
       </main>
 
       <CircuitsSection />
-
-      <BottomBar />
     </>
   );
 }

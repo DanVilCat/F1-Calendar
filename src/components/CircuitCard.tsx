@@ -1,10 +1,16 @@
+import Link from "next/link";
 import type { GrandPrix } from "@/data/calendar2027";
 import { formatDateRange } from "@/data/calendar2027";
+import { CIRCUIT_DETAILS } from "@/data/circuitDetails";
 import { TrackSilhouette } from "./TrackSilhouette";
 
 export function CircuitCard({ gp }: { gp: GrandPrix }) {
-  return (
-    <article className="circuito" aria-label={`Ronda ${gp.round}: Gran Premio de ${gp.name}`}>
+  // Solo los circuitos con datos en circuitDetails.ts tienen página propia.
+  const tieneFicha = gp.slug in CIRCUIT_DETAILS;
+  const etiqueta = `Ronda ${gp.round}: Gran Premio de ${gp.name}`;
+
+  const contenido = (
+    <>
       <div className="circuito-cabecera">
         <TrackSilhouette trackId={gp.trackId} />
         <span className="circuito-ronda">RONDA {gp.round}</span>
@@ -23,10 +29,30 @@ export function CircuitCard({ gp }: { gp: GrandPrix }) {
             {gp.sprint ? "Sprint" : "Estándar"}
           </span>
         </div>
-        <svg className="circuito-flecha" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M4 12h15M13 6l6 6-6 6" />
-        </svg>
+        {tieneFicha && (
+          <svg className="circuito-flecha" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M4 12h15M13 6l6 6-6 6" />
+          </svg>
+        )}
       </div>
+    </>
+  );
+
+  if (tieneFicha) {
+    return (
+      <Link
+        href={`/circuitos/${gp.slug}`}
+        className="circuito circuito-enlace"
+        aria-label={`${etiqueta}. Ver horarios y datos del circuito`}
+      >
+        {contenido}
+      </Link>
+    );
+  }
+
+  return (
+    <article className="circuito" aria-label={etiqueta}>
+      {contenido}
     </article>
   );
 }

@@ -2,6 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { irA } from "./SmoothScroll";
 
 /**
  * Cabecera fija.
@@ -12,6 +15,7 @@ import Image from "next/image";
 export function Header() {
   const [conFondo, setConFondo] = useState(false);
   const [oculta, setOculta] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     let ultimo = window.scrollY;
@@ -53,12 +57,22 @@ export function Header() {
       inert={oculta}
     >
       <div className="barra-izquierda">
-        <a className="marca" href="#inicio" aria-label="Motor Calendar, inicio">
+        <Link
+          className="marca"
+          href="/"
+          aria-label="Motor Calendar, inicio"
+          onClick={(e) => {
+            if (pathname === "/") {
+              e.preventDefault();
+              irA(0);
+            }
+          }}
+        >
           <Image src="/img/f1-logo-blanco.png" alt="Fórmula 1" width={773} height={256} priority />
           <span>
             CALENDAR<span className="marca-punto">.</span>
           </span>
-        </a>
+        </Link>
 
         <nav className="menu-principal" aria-label="Principal">
           <button type="button">FORMULA 1</button>

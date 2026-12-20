@@ -4,6 +4,22 @@ import { useEffect } from "react";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 
+let instancia: Lenis | null = null;
+
+/** Desplaza la página con suavidad hasta arriba (0), un selector (#calendario) o un elemento. */
+export function irA(destino: number | string | HTMLElement) {
+  if (instancia) {
+    instancia.scrollTo(destino);
+    return;
+  }
+  if (typeof destino === "number") {
+    window.scrollTo({ top: destino, behavior: "smooth" });
+    return;
+  }
+  const el = typeof destino === "string" ? document.querySelector(destino) : destino;
+  el?.scrollIntoView({ behavior: "smooth" });
+}
+
 /**
  * Scroll suave con inercia (rueda del ratón y trackpad). En pantallas táctiles
  * se mantiene el scroll nativo. No se activa si el sistema pide "reducir movimiento".
@@ -21,6 +37,7 @@ export function SmoothScroll() {
       anchors: true,
     });
 
+    instancia = lenis;
     let frame = 0;
     const bucle = (tiempo: number) => {
       lenis.raf(tiempo);
@@ -41,6 +58,7 @@ export function SmoothScroll() {
       observador.disconnect();
       cancelAnimationFrame(frame);
       lenis.destroy();
+      instancia = null;
     };
   }, []);
 
