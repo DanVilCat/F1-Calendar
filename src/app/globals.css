@@ -825,7 +825,6 @@ html[data-intro="mostrar"] .intro-linea {
 @keyframes pagina-entrada {
     from {
         opacity: 0;
-        transform: translateY(10px);
     }
 }
 
@@ -1082,10 +1081,6 @@ html[data-intro="mostrar"] .intro-linea {
     line-height: 1.3;
 }
 
-.es-carrera .horario-hora {
-    color: var(--rojo);
-}
-
 .es-carrera .horario-nombre {
     font-weight: 700;
 }
@@ -1197,6 +1192,10 @@ html[data-carga] {
 
 .carga-nombre {
     animation: intro-nombre .6s ease .45s forwards;
+}
+
+.carga-sin-nombre .carga-linea {
+    margin-top: calc(var(--logo-ancho) * .1656 + 24px);
 }
 
 .carga-linea {
@@ -1364,33 +1363,25 @@ html[data-carga] {
 }
 
 
-/* ---------- Fondo de líneas inclinadas (páginas de circuito) ---------- */
+/* ---------- Fondo fijo de las páginas de circuito ---------- */
+/* Las líneas no se mueven: el contenido se desplaza por encima. */
 .pagina-circuito {
     position: relative;
     isolation: isolate;
     background: #0d0e14;
 }
 
-.fondo-lineas {
+.pagina-circuito::before {
     position: fixed;
     inset: 0;
     z-index: -1;
-    overflow: hidden;
+    content: "";
     pointer-events: none;
-}
-
-.fondo-capa {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: calc(-1 * var(--paso));
-    background-image: repeating-linear-gradient(
-        98deg,
+    background: repeating-linear-gradient(
+        102deg,
         transparent 0,
-        transparent calc(var(--periodo) - 1px),
-        rgba(255, 255, 255, var(--opacidad)) calc(var(--periodo) - 1px),
-        rgba(255, 255, 255, var(--opacidad)) var(--periodo)
+        transparent 118px,
+        rgba(255, 255, 255, .028) 118px,
+        rgba(255, 255, 255, .028) 119px
     );
-    will-change: transform;
 }

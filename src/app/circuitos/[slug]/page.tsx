@@ -3,8 +3,7 @@ import { notFound } from "next/navigation";
 import { GRANDS_PRIX_2027, formatDateRange } from "@/data/calendar2027";
 import { CIRCUIT_DETAILS, resolveSessions } from "@/data/circuitDetails";
 import { CircuitHero } from "@/components/CircuitHero";
-import { CircuitLoader } from "@/components/CircuitLoader";
-import { FondoLineas } from "@/components/FondoLineas";
+import { PageLoader } from "@/components/PageLoader";
 import { TrackMap } from "@/components/TrackMap";
 import { ScheduleList } from "@/components/ScheduleList";
 
@@ -41,8 +40,7 @@ export default async function CircuitPage({ params }: Props) {
 
   return (
     <main className="pagina-circuito">
-      <FondoLineas />
-      <CircuitLoader nombre={gp.circuitName} />
+      <PageLoader nombre={gp.circuitName} />
       <CircuitHero gp={gp} />
 
       <div className="detalle" id="informacion">

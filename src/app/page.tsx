@@ -1,8 +1,11 @@
 import { CircuitsSection } from "@/components/CircuitsSection";
+import { PageLoader } from "@/components/PageLoader";
 
 export default function Home() {
   return (
     <>
+      <PageLoader soloTrasMarca />
+
       <main className="portada" id="inicio">
         <section className="contenido-portada">
           <div className="texto-portada">

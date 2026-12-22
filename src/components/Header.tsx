@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { irA } from "./SmoothScroll";
+import { marcarCargaInicio } from "@/lib/carga";
 
 /**
  * Cabecera fija.
@@ -65,6 +66,9 @@ export function Header() {
             if (pathname === "/") {
               e.preventDefault();
               irA(0);
+            } else {
+              // Al volver a la portada desde otra página se muestra la pantalla de carga.
+              marcarCargaInicio();
             }
           }}
         >

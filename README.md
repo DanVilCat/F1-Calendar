@@ -51,5 +51,5 @@ o abre el sitio en una ventana de incógnito.
 - Fuente de Bahréin: formula1.com/en/racing/2027/bahrain y la tabla de la FIA.
 - Las siluetas grandes de los 24 circuitos ya están generadas (`src/data/trackDetailPaths.ts`, con `python3 scripts/generate-tracks.py`).
 - Para activar otro circuito basta con añadir su entrada en `CIRCUIT_DETAILS`: su tarjeta se enlaza y su página se genera sola.
-- Cada página tiene una presentación a pantalla completa (`CircuitHero`) y una pantalla de carga con el nombre del circuito (`CircuitLoader`).
+- Cada página tiene una presentación a pantalla completa (`CircuitHero`) y una pantalla de carga con el nombre del circuito (`PageLoader`). El logo del menú, al volver a la portada desde otra página, también muestra la pantalla de carga.
 - Tests de la conversión horaria: `npm test`.
