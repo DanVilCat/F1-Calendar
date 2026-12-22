@@ -90,10 +90,7 @@ export default async function CircuitPage({ params }: Props) {
 
             <ScheduleList sessions={sessions} />
 
-            <p className="horarios-fuente">
-              Fuente: {detail.source}. Comprobado el {fechaCorta.format(new Date(`${detail.checkedAt}T00:00:00Z`))}. Los
-              horarios pueden cambiar: consulta siempre la información oficial.
-            </p>
+          
           </section>
         </div>
       </div>
