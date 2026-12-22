@@ -4,6 +4,7 @@ import { GRANDS_PRIX_2027, formatDateRange } from "@/data/calendar2027";
 import { CIRCUIT_DETAILS, resolveSessions } from "@/data/circuitDetails";
 import { CircuitHero } from "@/components/CircuitHero";
 import { CircuitLoader } from "@/components/CircuitLoader";
+import { FondoLineas } from "@/components/FondoLineas";
 import { TrackMap } from "@/components/TrackMap";
 import { ScheduleList } from "@/components/ScheduleList";
 
@@ -39,7 +40,8 @@ export default async function CircuitPage({ params }: Props) {
   const sessions = resolveSessions(detail);
 
   return (
-    <main>
+    <main className="pagina-circuito">
+      <FondoLineas />
       <CircuitLoader nombre={gp.circuitName} />
       <CircuitHero gp={gp} />
 
@@ -93,8 +95,13 @@ export default async function CircuitPage({ params }: Props) {
           </section>
 
           <section className="horarios" aria-labelledby="horarios-titulo">
+            <p className="etiqueta">
+              <span></span> HORARIOS 2027
+            </p>
             <h2 id="horarios-titulo" className="horarios-titulo">
-              Horarios del fin de semana
+              El fin de semana,
+              <br />
+              hora a hora.
             </h2>
             <p className="horarios-nota">Hora peninsular española. Se ajusta sola al horario de verano e invierno.</p>
 
