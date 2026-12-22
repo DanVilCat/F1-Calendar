@@ -9,6 +9,9 @@ type Props = {
   nombre: string;
   fechas: string;
   ronda: number;
+  circuito: string;
+  ubicacion: string;
+  sprint: boolean;
   pathD: string | null;
   viewBox: string;
   imagen: string | null;
@@ -25,11 +28,12 @@ const suave = (t: number) => t * t * (3 - 2 * t);
  * Cuando termina, se suelta y la página continúa con su scroll normal.
  * Con "reducir movimiento" no hay escena fija: se ven el nombre y el mapa uno tras otro.
  */
-export function CircuitScene({ nombre, fechas, ronda, pathD, viewBox, imagen, etiquetaMapa }: Props) {
+export function CircuitScene({ nombre, fechas, ronda, circuito, ubicacion, sprint, pathD, viewBox, imagen, etiquetaMapa }: Props) {
   const raiz = useRef<HTMLElement>(null);
   const escena = useRef<HTMLDivElement>(null);
   const letras = useRef<(HTMLSpanElement | null)[]>([]);
   const mapa = useRef<HTMLDivElement>(null);
+  const info = useRef<HTMLDivElement>(null);
   const explorar = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
@@ -64,6 +68,11 @@ export function CircuitScene({ nombre, fechas, ronda, pathD, viewBox, imagen, et
       if (mapa.current) {
         mapa.current.style.opacity = String(Math.min(1, q * 6));
         mapa.current.style.transform = `scale(${(0.94 + 0.06 * dibujo).toFixed(3)})`;
+      }
+      if (info.current) {
+        const o = Math.min(1, q * 6);
+        info.current.style.opacity = String(o);
+        info.current.style.transform = `translate3d(0, ${((1 - o) * 10).toFixed(1)}px, 0)`;
       }
       trazos.forEach((trazo) => {
         trazo.style.strokeDashoffset = String(1 - dibujo);
@@ -106,6 +115,16 @@ export function CircuitScene({ nombre, fechas, ronda, pathD, viewBox, imagen, et
           <span className="hero-migas-sep" aria-hidden="true" />
           <span aria-current="page">{nombre.toUpperCase()}</span>
         </nav>
+
+        <div ref={info} className="escena-info">
+          <p className="etiqueta">
+            <span></span> {circuito.toUpperCase()}
+          </p>
+          <p className="detalle-sub">
+            {ubicacion} · {fechas}
+            {sprint ? " · Fin de semana Sprint" : ""}
+          </p>
+        </div>
 
         <div className="hero-fila">
           <span>{fechas}</span>

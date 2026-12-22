@@ -854,10 +854,6 @@ html[data-intro="mostrar"] .intro-linea {
     color: #fff;
 }
 
-.detalle-cabecera {
-    margin: 0;
-}
-
 .detalle-titulo {
     margin: 0;
     font-family: 'Manrope', sans-serif;
@@ -905,7 +901,6 @@ html[data-intro="mostrar"] .intro-linea {
     display: grid;
     grid-template-columns: 1.7fr .7fr 1fr 1.1fr 1.1fr;
     gap: 32px;
-    margin-top: 56px;
 }
 
 .dato {
@@ -1316,6 +1311,27 @@ html[data-carga] {
     will-change: transform, opacity, filter;
 }
 
+/* Nombre del circuito, ciudad y fechas: aparecen junto a la silueta, arriba a la izquierda. */
+.escena-info {
+    /* Ancho = espacio libre a la izquierda del mapa (entre 200 y 320 px): nunca invade la silueta. */
+    --mapa: min(900px, 90vw, calc((100vh - 360px) * 5 / 3));
+    position: absolute;
+    top: 236px;
+    left: 4.1%;
+    z-index: 2;
+    max-width: clamp(200px, calc((100vw - var(--mapa)) / 2 - 4.1vw), 320px);
+    pointer-events: none;
+}
+
+.escena-info .etiqueta {
+    margin: 0 0 12px;
+    letter-spacing: 2.2px;
+}
+
+.escena-info .detalle-sub {
+    font-size: 15px;
+}
+
 /* Mapa que aparece cuando las letras se han ido. */
 .escena-mapa {
     grid-area: 1 / 1;
@@ -1330,7 +1346,8 @@ html[data-carga] {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .escena-mapa {
+    .escena-mapa,
+    .escena-info {
         opacity: 0;
     }
 }
@@ -1402,6 +1419,12 @@ html[data-carga] {
     .escena-mapa {
         width: min(900px, 92vw, calc((100vh - 400px) * 5 / 3));
     }
+
+    .escena-info {
+        top: 204px;
+        left: 22px;
+        max-width: calc(100vw - 44px);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1424,6 +1447,13 @@ html[data-carga] {
 
     .escena-mapa {
         width: min(900px, 90vw);
+    }
+
+    .escena-info {
+        position: static;
+        width: min(1000px, 90vw);
+        max-width: none;
+        margin-top: 24px;
     }
 
     .escena-mapa .mapa-borde,

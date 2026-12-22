@@ -10,6 +10,9 @@ export function CircuitHero({ gp }: { gp: GrandPrix }) {
       nombre={gp.name}
       fechas={formatDateRange(gp.start, gp.end)}
       ronda={gp.round}
+      circuito={gp.circuitName}
+      ubicacion={gp.location}
+      sprint={gp.sprint}
       pathD={TRACK_DETAIL_PATHS[gp.trackId] ?? null}
       viewBox={TRACK_DETAIL_VIEWBOX}
       imagen={imagenPropia(gp.slug)}

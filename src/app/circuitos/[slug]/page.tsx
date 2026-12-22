@@ -44,16 +44,6 @@ export default async function CircuitPage({ params }: Props) {
 
       <div className="detalle" id="informacion">
         <div className="detalle-contenido">
-          <header className="detalle-cabecera">
-            <p className="etiqueta">
-              <span></span> {gp.circuitName.toUpperCase()}
-            </p>
-            <p className="detalle-sub">
-              {gp.location} · {formatDateRange(gp.start, gp.end)}
-              {gp.sprint ? " · Fin de semana Sprint" : ""}
-            </p>
-          </header>
-
           <section className="datos" aria-label="Datos del circuito">
             <div className="dato dato-circuito">
               <span className="dato-etiqueta">CIRCUITO</span>
