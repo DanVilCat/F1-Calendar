@@ -1,27 +1,65 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { CIRCUIT_DETAILS, resolveSessions } from "./circuitDetails";
+import { GRANDS_PRIX_2027 } from "./calendar2027";
 import { formatMadridTime, madridDay } from "../lib/time";
 
-// Horarios publicados en formula1.com/en/racing/2027/bahrain (en UTC) y su equivalente en Madrid (CET, UTC+1).
-const esperado = [
-  { kind: "FP1", utc: "2027-03-12T11:30:00.000Z", madrid: "12:30", dia: "2027-03-12" },
-  { kind: "SPRINT_QUALIFYING", utc: "2027-03-12T15:30:00.000Z", madrid: "16:30", dia: "2027-03-12" },
-  { kind: "SPRINT", utc: "2027-03-13T12:00:00.000Z", madrid: "13:00", dia: "2027-03-13" },
-  { kind: "QUALIFYING", utc: "2027-03-13T16:00:00.000Z", madrid: "17:00", dia: "2027-03-13" },
-  { kind: "RACE", utc: "2027-03-14T15:00:00.000Z", madrid: "16:00", dia: "2027-03-14" },
-];
+/**
+ * Horarios publicados por la FIA (tabla de grandprix.com, columna "UK") y formula1.com.
+ * Se comprueba cada sesión contra la hora de Londres y contra su equivalente en Madrid.
+ */
+const londres = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Europe/London",
+  weekday: "short",
+  day: "numeric",
+  month: "short",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+});
 
-test("Bahréin 2027: cada sesión coincide con la hora UTC oficial y con su hora en Madrid", () => {
-  const sesiones = resolveSessions(CIRCUIT_DETAILS.bahrein);
-  assert.equal(sesiones.length, esperado.length);
-  sesiones.forEach((s, i) => {
-    assert.equal(s.kind, esperado[i].kind);
-    assert.ok(s.startsAt);
-    assert.equal(s.startsAt!.toISOString(), esperado[i].utc);
-    assert.equal(formatMadridTime(s.startsAt!), esperado[i].madrid);
-    assert.equal(madridDay(s.startsAt!), esperado[i].dia);
+type Esperado = { kind: string; uk: string; madrid: string; diaMadrid: string };
+
+const ESPERADO: Record<string, Esperado[]> = {
+  bahrein: [
+    { kind: "FP1", uk: "Fri 12 Mar, 11:30", madrid: "12:30", diaMadrid: "2027-03-12" },
+    { kind: "SPRINT_QUALIFYING", uk: "Fri 12 Mar, 15:30", madrid: "16:30", diaMadrid: "2027-03-12" },
+    { kind: "SPRINT", uk: "Sat 13 Mar, 12:00", madrid: "13:00", diaMadrid: "2027-03-13" },
+    { kind: "QUALIFYING", uk: "Sat 13 Mar, 16:00", madrid: "17:00", diaMadrid: "2027-03-13" },
+    { kind: "RACE", uk: "Sun 14 Mar, 15:00", madrid: "16:00", diaMadrid: "2027-03-14" },
+  ],
+  "arabia-saudi": [
+    { kind: "FP1", uk: "Fri 19 Mar, 13:30", madrid: "14:30", diaMadrid: "2027-03-19" },
+    { kind: "FP2", uk: "Fri 19 Mar, 17:00", madrid: "18:00", diaMadrid: "2027-03-19" },
+    { kind: "FP3", uk: "Sat 20 Mar, 13:30", madrid: "14:30", diaMadrid: "2027-03-20" },
+    { kind: "QUALIFYING", uk: "Sat 20 Mar, 17:00", madrid: "18:00", diaMadrid: "2027-03-20" },
+    { kind: "RACE", uk: "Sun 21 Mar, 18:00", madrid: "19:00", diaMadrid: "2027-03-21" },
+  ],
+};
+
+for (const [slug, esperado] of Object.entries(ESPERADO)) {
+  test(`${slug}: cada sesión coincide con la hora UK oficial y con su hora en Madrid`, () => {
+    const sesiones = resolveSessions(CIRCUIT_DETAILS[slug]);
+    assert.equal(sesiones.length, esperado.length);
+    sesiones.forEach((s, i) => {
+      assert.equal(s.kind, esperado[i].kind);
+      assert.ok(s.startsAt);
+      const uk = londres.format(s.startsAt!).replace(/^(\w+) (\d+) (\w+) at /, "$1 $2 $3, ").replace(" at ", ", ");
+      assert.equal(uk, esperado[i].uk, `${slug} ${s.kind}: hora UK`);
+      assert.equal(formatMadridTime(s.startsAt!), esperado[i].madrid, `${slug} ${s.kind}: hora Madrid`);
+      assert.equal(madridDay(s.startsAt!), esperado[i].diaMadrid, `${slug} ${s.kind}: día Madrid`);
+    });
   });
+}
+
+test("Todo circuito con datos existe en el calendario y su formato Sprint coincide con sus sesiones", () => {
+  for (const [slug, detalle] of Object.entries(CIRCUIT_DETAILS)) {
+    const gp = GRANDS_PRIX_2027.find((g) => g.slug === slug);
+    assert.ok(gp, `${slug} no está en calendar2027.ts`);
+    const tieneSprint = detalle.sessions.some((s) => s.kind === "SPRINT");
+    assert.equal(tieneSprint, gp!.sprint, `${slug}: formato Sprint`);
+    assert.ok(detalle.sessions.some((s) => s.kind === "RACE"), `${slug}: falta la carrera`);
+  }
 });
 
 test("Una sesión sin hora oficial queda pendiente (null) y no se inventa", () => {

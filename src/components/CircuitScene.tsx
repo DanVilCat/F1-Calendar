@@ -47,9 +47,21 @@ export function CircuitScene({ nombre, fechas, ronda, pathD, viewBox, imagen, et
       const cajaMapa = mapa.current;
       const escenaEl = cajaMapa?.offsetParent as HTMLElement | null;
       if (!cajaMapa || !escenaEl) return;
-      const finMapa = escenaEl.offsetTop + cajaMapa.offsetTop + cajaMapa.offsetHeight;
+
+      // Parte baja del dibujo (no de su caja): los circuitos bajos y alargados, como Jeddah,
+      // dejan mucho aire dentro de la caja del mapa.
+      let bajoMapa = cajaMapa.offsetHeight;
+      const svg = cajaMapa.querySelector("svg");
+      const trazo = svg?.querySelector<SVGPathElement>("path");
+      if (svg && trazo && svg.viewBox.baseVal.width > 0) {
+        const escala = cajaMapa.offsetWidth / svg.viewBox.baseVal.width;
+        const caja = trazo.getBBox();
+        bajoMapa = Math.min(bajoMapa, (caja.y + caja.height + 10) * escala); // +10: mitad del borde
+      }
+
+      const finMapa = escenaEl.offsetTop + cajaMapa.offsetTop + bajoMapa;
       const relleno = siguiente ? parseFloat(getComputedStyle(siguiente).paddingTop) || 0 : 0;
-      const distancia = window.innerWidth < 700 ? 70 : 110; // del mapa al primer dato
+      const distancia = window.innerWidth < 700 ? 70 : 110; // del trazo al primer dato
       const subir = Math.max(0, fija.offsetHeight - finMapa + relleno - distancia);
       contenedor.style.marginBottom = `-${Math.round(subir)}px`;
     };

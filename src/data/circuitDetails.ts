@@ -64,6 +64,24 @@ export const CIRCUIT_DETAILS: Record<string, CircuitDetail> = {
     source: "Formula1.com y FIA",
     checkedAt: "2026-12-20",
   },
+  "arabia-saudi": {
+    slug: "arabia-saudi",
+    timeZone: "Asia/Riyadh",
+    laps: 50,
+    lapLengthKm: 6.174, // F1 (entradas), Honda y Autosport: 6,174. La ficha 2027 de formula1.com muestra 6,175.
+    raceDistanceKm: 308.45,
+    corners: 27,
+    firstGrandPrix: 2021,
+    sessions: [
+      { kind: "FP1", localDate: "2027-03-19", localTime: "16:30" },
+      { kind: "FP2", localDate: "2027-03-19", localTime: "20:00" },
+      { kind: "FP3", localDate: "2027-03-20", localTime: "16:30" },
+      { kind: "QUALIFYING", localDate: "2027-03-20", localTime: "20:00" },
+      { kind: "RACE", localDate: "2027-03-21", localTime: "21:00" },
+    ],
+    source: "Formula1.com y FIA",
+    checkedAt: "2026-12-22",
+  },
 };
 
 export interface ResolvedSession {
