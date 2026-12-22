@@ -4,7 +4,6 @@ import { GRANDS_PRIX_2027, formatDateRange } from "@/data/calendar2027";
 import { CIRCUIT_DETAILS, resolveSessions } from "@/data/circuitDetails";
 import { CircuitHero } from "@/components/CircuitHero";
 import { PageLoader } from "@/components/PageLoader";
-import { TrackMap } from "@/components/TrackMap";
 import { ScheduleList } from "@/components/ScheduleList";
 
 // Solo existen las páginas de los circuitos que tienen datos en circuitDetails.ts.
@@ -54,10 +53,6 @@ export default async function CircuitPage({ params }: Props) {
               {gp.sprint ? " · Fin de semana Sprint" : ""}
             </p>
           </header>
-
-          <div className="mapa-contenedor">
-            <TrackMap slug={gp.slug} trackId={gp.trackId} label={`Trazado del circuito ${gp.circuitName}`} />
-          </div>
 
           <section className="datos" aria-label="Datos del circuito">
             <div className="dato dato-circuito">

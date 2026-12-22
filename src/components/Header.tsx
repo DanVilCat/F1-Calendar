@@ -6,17 +6,21 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { irA } from "./SmoothScroll";
 import { marcarCargaInicio } from "@/lib/carga";
+import { GRANDS_PRIX_2027 } from "@/data/calendar2027";
+import { CIRCUIT_DETAILS } from "@/data/circuitDetails";
 
 /**
  * Cabecera fija.
  * - Arriba del todo: sin fondo.
  * - Al bajar: te sigue y toma un fondo semitransparente.
  * - Al subir: se desvanece (en ese momento aparece la barra inferior).
+ * - En las páginas de circuito añade a la derecha "‹ CALENDARIO | CIRCUITO".
  */
 export function Header() {
   const [conFondo, setConFondo] = useState(false);
   const [oculta, setOculta] = useState(false);
   const pathname = usePathname();
+  const gp = GRANDS_PRIX_2027.find((g) => g.slug in CIRCUIT_DETAILS && pathname === `/circuitos/${g.slug}`);
 
   useEffect(() => {
     let ultimo = window.scrollY;
@@ -83,6 +87,19 @@ export function Header() {
           <button type="button">MOTO GP</button>
         </nav>
       </div>
+
+      {gp && (
+        <nav className="barra-migas" aria-label="Navegación">
+          <Link href="/#calendario" className="hero-migas-volver" onClick={() => marcarCargaInicio()}>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M15 6l-6 6 6 6" />
+            </svg>
+            CALENDARIO
+          </Link>
+          <span className="hero-migas-sep" aria-hidden="true" />
+          <span aria-current="page">{gp.name.toUpperCase()}</span>
+        </nav>
+      )}
     </header>
   );
 }

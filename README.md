@@ -53,3 +53,5 @@ o abre el sitio en una ventana de incógnito.
 - Para activar otro circuito basta con añadir su entrada en `CIRCUIT_DETAILS`: su tarjeta se enlaza y su página se genera sola.
 - Cada página tiene una presentación a pantalla completa (`CircuitHero`) y una pantalla de carga con el nombre del circuito (`PageLoader`). El logo del menú, al volver a la portada desde otra página, también muestra la pantalla de carga.
 - Tests de la conversión horaria: `npm test`.
+- La presentación (`CircuitScene`) es una escena que se fija al hacer scroll: las letras del nombre se desvanecen y se dibuja la silueta del circuito; después la página continúa con normalidad. Con "reducir movimiento" se ve el nombre y el mapa uno tras otro, sin animación.
+- En las páginas de circuito, la cabecera añade a la derecha "‹ CALENDARIO | CIRCUITO". Al pulsar "Calendario" se vuelve al apartado de calendario de la portada con la pantalla de carga.

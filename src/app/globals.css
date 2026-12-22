@@ -874,11 +874,6 @@ html[data-intro="mostrar"] .intro-linea {
     line-height: 1.6;
 }
 
-.mapa-contenedor {
-    max-width: 900px;
-    margin: 40px auto 0;
-}
-
 .mapa {
     display: block;
     width: 100%;
@@ -910,7 +905,7 @@ html[data-intro="mostrar"] .intro-linea {
     display: grid;
     grid-template-columns: 1.7fr .7fr 1fr 1.1fr 1.1fr;
     gap: 32px;
-    margin-top: 72px;
+    margin-top: 56px;
 }
 
 .dato {
@@ -1118,10 +1113,6 @@ html[data-intro="mostrar"] .intro-linea {
         padding: 90px 22px 120px;
     }
 
-    .mapa-contenedor {
-        margin-top: 40px;
-    }
-
     .datos {
         grid-template-columns: 1fr;
         gap: 28px;
@@ -1211,7 +1202,7 @@ html[data-carga] {
     animation: intro-linea .55s cubic-bezier(.7, 0, .2, 1) .8s forwards;
 }
 
-/* ---------- Presentación del circuito ---------- */
+/* ---------- Presentación del circuito (escena fija al hacer scroll) ---------- */
 .solo-lectores {
     position: absolute;
     width: 1px;
@@ -1221,10 +1212,20 @@ html[data-carga] {
     white-space: nowrap;
 }
 
+/* Contenedor alto: mientras se recorre, la escena queda fija en pantalla. */
 .hero-circuito {
+    --tramo: 160vh;
     position: relative;
+    height: calc(100vh + var(--tramo));
+    height: calc(100svh + var(--tramo));
+}
+
+.escena-stage {
+    position: sticky;
+    top: 0;
     display: flex;
-    min-height: 100vh;
+    height: 100vh;
+    height: 100svh;
     flex-direction: column;
     align-items: center;
     justify-content: center;
@@ -1292,6 +1293,7 @@ html[data-carga] {
 }
 
 .hero-nombre {
+    grid-area: 1 / 1;
     margin: 0;
     color: #f5f5f3;
     font-family: 'Bebas Neue', 'Manrope', sans-serif;
@@ -1302,6 +1304,35 @@ html[data-carga] {
     text-align: center;
     text-transform: uppercase;
     white-space: nowrap;
+}
+
+/* Anula la regla global "h1 span" de la portada, que apagaba el color del nombre. */
+.hero-nombre span {
+    color: inherit;
+}
+
+.letra {
+    display: inline-block;
+    will-change: transform, opacity, filter;
+}
+
+/* Mapa que aparece cuando las letras se han ido. */
+.escena-mapa {
+    grid-area: 1 / 1;
+    width: min(900px, 90vw, calc((100vh - 360px) * 5 / 3));
+    pointer-events: none;
+}
+
+.escena-mapa .mapa-borde,
+.escena-mapa .mapa-pista {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .escena-mapa {
+        opacity: 0;
+    }
 }
 
 .hero-explorar {
@@ -1337,31 +1368,73 @@ html[data-carga] {
     100% { transform: scaleY(1); opacity: 0; }
 }
 
-@media (min-width: 1000px) {
+/* "‹ CALENDARIO | CIRCUITO" en la cabecera (pantallas anchas). En móvil va dentro de la escena. */
+.barra-migas {
+    display: none;
+}
+
+@media (min-width: 900px) {
+    .barra-migas {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-left: auto;
+        color: #e5e5e6;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1.6px;
+    }
+
     .hero-migas {
-        top: 0;
-        right: 4.1%;
-        left: auto;
-        height: 88px;
+        display: none;
     }
 }
 
 @media (max-width: 700px) {
-    .hero-circuito {
+    .escena-stage {
         padding: 150px 22px 100px;
     }
 
     .hero-fila {
         gap: 14px;
     }
+
+    .escena-mapa {
+        width: min(900px, 92vw, calc((100vh - 400px) * 5 / 3));
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .hero-circuito {
+        height: auto;
+    }
+
+    .escena-stage {
+        position: static;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .hero-escena {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 48px;
+    }
+
+    .escena-mapa {
+        width: min(900px, 90vw);
+    }
+
+    .escena-mapa .mapa-borde,
+    .escena-mapa .mapa-pista {
+        stroke-dashoffset: 0;
+    }
+
     .hero-explorar::after {
         animation: none;
     }
 }
-
 
 /* ---------- Fondo fijo de las páginas de circuito ---------- */
 /* Las líneas no se mueven: el contenido se desplaza por encima. */
