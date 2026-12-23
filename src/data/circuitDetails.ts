@@ -102,6 +102,42 @@ export const CIRCUIT_DETAILS: Record<string, CircuitDetail> = {
     source: "Formula1.com y FIA",
     checkedAt: "2026-12-22",
   },
+  japon: {
+    slug: "japon",
+    timeZone: "Asia/Tokyo",
+    laps: 53,
+    lapLengthKm: 5.807,
+    raceDistanceKm: 307.471,
+    corners: 18,
+    firstGrandPrix: 1987,
+    sessions: [
+      { kind: "FP1", localDate: "2027-04-09", localTime: "11:30" },
+      { kind: "SPRINT_QUALIFYING", localDate: "2027-04-09", localTime: "15:30" },
+      { kind: "SPRINT", localDate: "2027-04-10", localTime: "11:00" },
+      { kind: "QUALIFYING", localDate: "2027-04-10", localTime: "15:00" },
+      { kind: "RACE", localDate: "2027-04-11", localTime: "15:00" },
+    ],
+    source: "Formula1.com y FIA",
+    checkedAt: "2026-12-22",
+  },
+  china: {
+    slug: "china",
+    timeZone: "Asia/Shanghai",
+    laps: 56,
+    lapLengthKm: 5.451,
+    raceDistanceKm: 305.066,
+    corners: 16, // guía oficial de F1. ESPN cuenta 13 y otras fuentes 14: se cuentan distinto las curvas largas.
+    firstGrandPrix: 2004,
+    sessions: [
+      { kind: "FP1", localDate: "2027-04-16", localTime: "13:30" },
+      { kind: "FP2", localDate: "2027-04-16", localTime: "17:00" },
+      { kind: "FP3", localDate: "2027-04-17", localTime: "12:30" },
+      { kind: "QUALIFYING", localDate: "2027-04-17", localTime: "16:00" },
+      { kind: "RACE", localDate: "2027-04-18", localTime: "15:00" },
+    ],
+    source: "Formula1.com y FIA",
+    checkedAt: "2026-12-22",
+  },
 };
 
 export interface ResolvedSession {

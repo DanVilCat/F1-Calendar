@@ -36,6 +36,20 @@ const ESPERADO: Record<string, Esperado[]> = {
     { kind: "QUALIFYING", uk: "Sat 3 Apr, 06:00", madrid: "07:00", diaMadrid: "2027-04-03" },
     { kind: "RACE", uk: "Sun 4 Apr, 06:00", madrid: "07:00", diaMadrid: "2027-04-04" },
   ],
+  japon: [
+    { kind: "FP1", uk: "Fri 9 Apr, 03:30", madrid: "04:30", diaMadrid: "2027-04-09" },
+    { kind: "SPRINT_QUALIFYING", uk: "Fri 9 Apr, 07:30", madrid: "08:30", diaMadrid: "2027-04-09" },
+    { kind: "SPRINT", uk: "Sat 10 Apr, 03:00", madrid: "04:00", diaMadrid: "2027-04-10" },
+    { kind: "QUALIFYING", uk: "Sat 10 Apr, 07:00", madrid: "08:00", diaMadrid: "2027-04-10" },
+    { kind: "RACE", uk: "Sun 11 Apr, 07:00", madrid: "08:00", diaMadrid: "2027-04-11" },
+  ],
+  china: [
+    { kind: "FP1", uk: "Fri 16 Apr, 06:30", madrid: "07:30", diaMadrid: "2027-04-16" },
+    { kind: "FP2", uk: "Fri 16 Apr, 10:00", madrid: "11:00", diaMadrid: "2027-04-16" },
+    { kind: "FP3", uk: "Sat 17 Apr, 05:30", madrid: "06:30", diaMadrid: "2027-04-17" },
+    { kind: "QUALIFYING", uk: "Sat 17 Apr, 09:00", madrid: "10:00", diaMadrid: "2027-04-17" },
+    { kind: "RACE", uk: "Sun 18 Apr, 08:00", madrid: "09:00", diaMadrid: "2027-04-18" },
+  ],
   "arabia-saudi": [
     { kind: "FP1", uk: "Fri 19 Mar, 13:30", madrid: "14:30", diaMadrid: "2027-03-19" },
     { kind: "FP2", uk: "Fri 19 Mar, 17:00", madrid: "18:00", diaMadrid: "2027-03-19" },
