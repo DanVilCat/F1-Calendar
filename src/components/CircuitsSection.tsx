@@ -22,11 +22,7 @@ export function CircuitsSection() {
         </div>
 
         <p className="circuitos-fuente">
-          Fechas oficiales de Formula 1 y la FIA. Trazados de{" "}
-          <a href="https://github.com/bacinger/f1-circuits" target="_blank" rel="noopener noreferrer">
-            bacinger/f1-circuits
-          </a>{" "}
-          (licencia MIT, no oficiales).
+          Fechas oficiales de Formula 1 y la FIA.
         </p>
       </div>
     </section>
