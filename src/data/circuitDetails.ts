@@ -82,6 +82,26 @@ export const CIRCUIT_DETAILS: Record<string, CircuitDetail> = {
     source: "Formula1.com y FIA",
     checkedAt: "2026-12-22",
   },
+  australia: {
+    slug: "australia",
+    timeZone: "Australia/Melbourne",
+    laps: 58,
+    lapLengthKm: 5.278,
+    raceDistanceKm: 306.124,
+    corners: 14,
+    firstGrandPrix: 1996,
+    // El horario de verano de Melbourne termina el domingo 4 de abril de 2027 a las 03:00:
+    // viernes y sábado son UTC+11 y la carrera del domingo es UTC+10 (lo resuelve la zona IANA).
+    sessions: [
+      { kind: "FP1", localDate: "2027-04-02", localTime: "12:30" },
+      { kind: "SPRINT_QUALIFYING", localDate: "2027-04-02", localTime: "16:30" },
+      { kind: "SPRINT", localDate: "2027-04-03", localTime: "12:00" },
+      { kind: "QUALIFYING", localDate: "2027-04-03", localTime: "16:00" },
+      { kind: "RACE", localDate: "2027-04-04", localTime: "15:00" },
+    ],
+    source: "Formula1.com y FIA",
+    checkedAt: "2026-12-22",
+  },
 };
 
 export interface ResolvedSession {

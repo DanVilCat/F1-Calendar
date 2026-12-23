@@ -28,6 +28,14 @@ const ESPERADO: Record<string, Esperado[]> = {
     { kind: "QUALIFYING", uk: "Sat 13 Mar, 16:00", madrid: "17:00", diaMadrid: "2027-03-13" },
     { kind: "RACE", uk: "Sun 14 Mar, 15:00", madrid: "16:00", diaMadrid: "2027-03-14" },
   ],
+  // Fin de semana con cambio de hora en Melbourne (el domingo termina el horario de verano).
+  australia: [
+    { kind: "FP1", uk: "Fri 2 Apr, 02:30", madrid: "03:30", diaMadrid: "2027-04-02" },
+    { kind: "SPRINT_QUALIFYING", uk: "Fri 2 Apr, 06:30", madrid: "07:30", diaMadrid: "2027-04-02" },
+    { kind: "SPRINT", uk: "Sat 3 Apr, 02:00", madrid: "03:00", diaMadrid: "2027-04-03" },
+    { kind: "QUALIFYING", uk: "Sat 3 Apr, 06:00", madrid: "07:00", diaMadrid: "2027-04-03" },
+    { kind: "RACE", uk: "Sun 4 Apr, 06:00", madrid: "07:00", diaMadrid: "2027-04-04" },
+  ],
   "arabia-saudi": [
     { kind: "FP1", uk: "Fri 19 Mar, 13:30", madrid: "14:30", diaMadrid: "2027-03-19" },
     { kind: "FP2", uk: "Fri 19 Mar, 17:00", madrid: "18:00", diaMadrid: "2027-03-19" },

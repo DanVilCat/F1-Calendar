@@ -27,7 +27,7 @@ export interface GrandPrix {
 export const GRANDS_PRIX_2027: GrandPrix[] = [
   { round: 1, slug: "bahrein", name: "Bahréin", location: "Sakhir", circuitName: "Bahrain International Circuit", start: "2027-03-12", end: "2027-03-14", sprint: true, trackId: "bh-2002" },
   { round: 2, slug: "arabia-saudi", name: "Arabia Saudí", location: "Yeda", circuitName: "Jeddah Corniche Circuit", start: "2027-03-19", end: "2027-03-21", sprint: false, trackId: "sa-2021" },
-  { round: 3, slug: "australia", name: "Australia", location: "Melbourne", circuitName: "Albert Park Circuit", start: "2027-04-02", end: "2027-04-04", sprint: true, trackId: "au-1953" },
+  { round: 3, slug: "australia", name: "Australia", location: "Melbourne", circuitName: "Albert Park Grand Prix Circuit", start: "2027-04-02", end: "2027-04-04", sprint: true, trackId: "au-1953" },
   { round: 4, slug: "japon", name: "Japón", location: "Suzuka", circuitName: "Suzuka International Racing Course", start: "2027-04-09", end: "2027-04-11", sprint: true, trackId: "jp-1962" },
   { round: 5, slug: "china", name: "China", location: "Shanghái", circuitName: "Shanghai International Circuit", start: "2027-04-16", end: "2027-04-18", sprint: false, trackId: "cn-2004" },
   { round: 6, slug: "miami", name: "Miami", location: "Miami", circuitName: "Miami International Autodrome", start: "2027-04-30", end: "2027-05-02", sprint: false, trackId: "us-2022" },
