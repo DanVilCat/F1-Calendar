@@ -1,4 +1,12 @@
 :root {
+    /* Líneas inclinadas del fondo (circuitos y páginas de circuito). */
+    --lineas-fondo: repeating-linear-gradient(
+        102deg,
+        transparent 0,
+        transparent 118px,
+        rgba(255, 255, 255, .028) 118px,
+        rgba(255, 255, 255, .028) 119px
+    );
     --alto-barra: 76px;
     color-scheme: dark;
     --fondo: #111217;
@@ -589,16 +597,21 @@ html[data-intro="mostrar"] .intro-linea {
 /* ---------- Sección de circuitos ---------- */
 .circuitos {
     position: relative;
+    isolation: isolate;
+    /* Recorta lo que se pinta dentro: el fondo fijo solo se ve en esta sección. */
+    clip-path: inset(0);
     padding: 110px 4.1% 90px;
-    background:
-        repeating-linear-gradient(
-            102deg,
-            transparent 0,
-            transparent 118px,
-            rgba(255, 255, 255, .028) 118px,
-            rgba(255, 255, 255, .028) 119px
-        ),
-        #0d0e14;
+    background: #0d0e14;
+}
+
+/* Las líneas quedan fijas a la pantalla; el contenido se desplaza por encima. */
+.circuitos::before {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    content: "";
+    pointer-events: none;
+    background: var(--lineas-fondo);
 }
 
 .circuitos-contenido {
@@ -1445,11 +1458,5 @@ html[data-carga] {
     z-index: -1;
     content: "";
     pointer-events: none;
-    background: repeating-linear-gradient(
-        102deg,
-        transparent 0,
-        transparent 118px,
-        rgba(255, 255, 255, .028) 118px,
-        rgba(255, 255, 255, .028) 119px
-    );
+    background: var(--lineas-fondo);
 }

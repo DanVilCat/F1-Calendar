@@ -138,6 +138,78 @@ export const CIRCUIT_DETAILS: Record<string, CircuitDetail> = {
     source: "Formula1.com y FIA",
     checkedAt: "2026-12-22",
   },
+  miami: {
+    slug: "miami",
+    timeZone: "America/New_York",
+    laps: 57,
+    lapLengthKm: 5.412,
+    raceDistanceKm: 308.326,
+    corners: 19,
+    firstGrandPrix: 2022,
+    sessions: [
+      { kind: "FP1", localDate: "2027-04-30", localTime: "13:30" },
+      { kind: "FP2", localDate: "2027-04-30", localTime: "17:00" },
+      { kind: "FP3", localDate: "2027-05-01", localTime: "12:30" },
+      { kind: "QUALIFYING", localDate: "2027-05-01", localTime: "16:00" },
+      { kind: "RACE", localDate: "2027-05-02", localTime: "16:00" },
+    ],
+    source: "Formula1.com y FIA",
+    checkedAt: "2026-12-22",
+  },
+  canada: {
+    slug: "canada",
+    timeZone: "America/Toronto", // zona IANA de Montreal
+    laps: 70,
+    lapLengthKm: 4.361,
+    raceDistanceKm: 305.27,
+    corners: 14,
+    firstGrandPrix: 1978,
+    sessions: [
+      { kind: "FP1", localDate: "2027-05-21", localTime: "12:30" },
+      { kind: "SPRINT_QUALIFYING", localDate: "2027-05-21", localTime: "16:30" },
+      { kind: "SPRINT", localDate: "2027-05-22", localTime: "12:00" },
+      { kind: "QUALIFYING", localDate: "2027-05-22", localTime: "16:00" },
+      { kind: "RACE", localDate: "2027-05-23", localTime: "15:00" },
+    ],
+    source: "Formula1.com y FIA",
+    checkedAt: "2026-12-22",
+  },
+  monaco: {
+    slug: "monaco",
+    timeZone: "Europe/Monaco",
+    laps: 78,
+    lapLengthKm: 3.337,
+    raceDistanceKm: 260.286, // el único Gran Premio que no llega a los 305 km mínimos
+    corners: 19,
+    firstGrandPrix: 1950,
+    sessions: [
+      { kind: "FP1", localDate: "2027-06-04", localTime: "12:30" },
+      { kind: "SPRINT_QUALIFYING", localDate: "2027-06-04", localTime: "16:30" },
+      { kind: "SPRINT", localDate: "2027-06-05", localTime: "12:00" },
+      { kind: "QUALIFYING", localDate: "2027-06-05", localTime: "16:00" },
+      { kind: "RACE", localDate: "2027-06-06", localTime: "15:00" },
+    ],
+    source: "Formula1.com y FIA",
+    checkedAt: "2026-12-24",
+  },
+  portugal: {
+    slug: "portugal",
+    timeZone: "Europe/Lisbon",
+    laps: 66,
+    lapLengthKm: 4.653,
+    raceDistanceKm: 306.826,
+    corners: 15, // Honda y datos del circuito; las fichas de F1 no publican el número de curvas
+    firstGrandPrix: 2020, // primer GP en este circuito (el GP de Portugal se disputó antes en Estoril y Boavista)
+    sessions: [
+      { kind: "FP1", localDate: "2027-06-18", localTime: "13:30" },
+      { kind: "FP2", localDate: "2027-06-18", localTime: "17:00" },
+      { kind: "FP3", localDate: "2027-06-19", localTime: "12:30" },
+      { kind: "QUALIFYING", localDate: "2027-06-19", localTime: "16:00" },
+      { kind: "RACE", localDate: "2027-06-20", localTime: "15:00" },
+    ],
+    source: "Formula1.com y FIA",
+    checkedAt: "2026-12-24",
+  },
 };
 
 export interface ResolvedSession {

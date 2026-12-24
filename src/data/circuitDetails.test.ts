@@ -50,6 +50,36 @@ const ESPERADO: Record<string, Esperado[]> = {
     { kind: "QUALIFYING", uk: "Sat 17 Apr, 09:00", madrid: "10:00", diaMadrid: "2027-04-17" },
     { kind: "RACE", uk: "Sun 18 Apr, 08:00", madrid: "09:00", diaMadrid: "2027-04-18" },
   ],
+  miami: [
+    { kind: "FP1", uk: "Fri 30 Apr, 18:30", madrid: "19:30", diaMadrid: "2027-04-30" },
+    { kind: "FP2", uk: "Fri 30 Apr, 22:00", madrid: "23:00", diaMadrid: "2027-04-30" },
+    { kind: "FP3", uk: "Sat 1 May, 17:30", madrid: "18:30", diaMadrid: "2027-05-01" },
+    { kind: "QUALIFYING", uk: "Sat 1 May, 21:00", madrid: "22:00", diaMadrid: "2027-05-01" },
+    { kind: "RACE", uk: "Sun 2 May, 21:00", madrid: "22:00", diaMadrid: "2027-05-02" },
+  ],
+  canada: [
+    { kind: "FP1", uk: "Fri 21 May, 17:30", madrid: "18:30", diaMadrid: "2027-05-21" },
+    { kind: "SPRINT_QUALIFYING", uk: "Fri 21 May, 21:30", madrid: "22:30", diaMadrid: "2027-05-21" },
+    { kind: "SPRINT", uk: "Sat 22 May, 17:00", madrid: "18:00", diaMadrid: "2027-05-22" },
+    { kind: "QUALIFYING", uk: "Sat 22 May, 21:00", madrid: "22:00", diaMadrid: "2027-05-22" },
+    { kind: "RACE", uk: "Sun 23 May, 20:00", madrid: "21:00", diaMadrid: "2027-05-23" },
+  ],
+  // Mónaco está en la misma zona horaria que Madrid: la hora local y la española coinciden.
+  monaco: [
+    { kind: "FP1", uk: "Fri 4 Jun, 11:30", madrid: "12:30", diaMadrid: "2027-06-04" },
+    { kind: "SPRINT_QUALIFYING", uk: "Fri 4 Jun, 15:30", madrid: "16:30", diaMadrid: "2027-06-04" },
+    { kind: "SPRINT", uk: "Sat 5 Jun, 11:00", madrid: "12:00", diaMadrid: "2027-06-05" },
+    { kind: "QUALIFYING", uk: "Sat 5 Jun, 15:00", madrid: "16:00", diaMadrid: "2027-06-05" },
+    { kind: "RACE", uk: "Sun 6 Jun, 14:00", madrid: "15:00", diaMadrid: "2027-06-06" },
+  ],
+  // Portugal va una hora por detrás de España: la hora local coincide con la de Londres.
+  portugal: [
+    { kind: "FP1", uk: "Fri 18 Jun, 13:30", madrid: "14:30", diaMadrid: "2027-06-18" },
+    { kind: "FP2", uk: "Fri 18 Jun, 17:00", madrid: "18:00", diaMadrid: "2027-06-18" },
+    { kind: "FP3", uk: "Sat 19 Jun, 12:30", madrid: "13:30", diaMadrid: "2027-06-19" },
+    { kind: "QUALIFYING", uk: "Sat 19 Jun, 16:00", madrid: "17:00", diaMadrid: "2027-06-19" },
+    { kind: "RACE", uk: "Sun 20 Jun, 15:00", madrid: "16:00", diaMadrid: "2027-06-20" },
+  ],
   "arabia-saudi": [
     { kind: "FP1", uk: "Fri 19 Mar, 13:30", madrid: "14:30", diaMadrid: "2027-03-19" },
     { kind: "FP2", uk: "Fri 19 Mar, 17:00", madrid: "18:00", diaMadrid: "2027-03-19" },
