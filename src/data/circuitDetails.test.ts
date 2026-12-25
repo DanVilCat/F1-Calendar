@@ -80,6 +80,14 @@ const ESPERADO: Record<string, Esperado[]> = {
     { kind: "QUALIFYING", uk: "Sat 19 Jun, 16:00", madrid: "17:00", diaMadrid: "2027-06-19" },
     { kind: "RACE", uk: "Sun 20 Jun, 15:00", madrid: "16:00", diaMadrid: "2027-06-20" },
   ],
+  // Reino Unido va una hora por detrás de España: la hora local coincide con la de Londres.
+  "gran-bretana": [
+    { kind: "FP1", uk: "Fri 2 Jul, 12:30", madrid: "13:30", diaMadrid: "2027-07-02" },
+    { kind: "SPRINT_QUALIFYING", uk: "Fri 2 Jul, 16:30", madrid: "17:30", diaMadrid: "2027-07-02" },
+    { kind: "SPRINT", uk: "Sat 3 Jul, 12:00", madrid: "13:00", diaMadrid: "2027-07-03" },
+    { kind: "QUALIFYING", uk: "Sat 3 Jul, 16:00", madrid: "17:00", diaMadrid: "2027-07-03" },
+    { kind: "RACE", uk: "Sun 4 Jul, 15:00", madrid: "16:00", diaMadrid: "2027-07-04" },
+  ],
   "arabia-saudi": [
     { kind: "FP1", uk: "Fri 19 Mar, 13:30", madrid: "14:30", diaMadrid: "2027-03-19" },
     { kind: "FP2", uk: "Fri 19 Mar, 17:00", madrid: "18:00", diaMadrid: "2027-03-19" },

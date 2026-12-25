@@ -210,6 +210,24 @@ export const CIRCUIT_DETAILS: Record<string, CircuitDetail> = {
     source: "Formula1.com y FIA",
     checkedAt: "2026-12-24",
   },
+  "gran-bretana": {
+    slug: "gran-bretana",
+    timeZone: "Europe/London",
+    laps: 52,
+    lapLengthKm: 5.891,
+    raceDistanceKm: 306.198,
+    corners: 18,
+    firstGrandPrix: 1950, // primera carrera del campeonato del mundo de F1 (13 de mayo de 1950)
+    sessions: [
+      { kind: "FP1", localDate: "2027-07-02", localTime: "12:30" },
+      { kind: "SPRINT_QUALIFYING", localDate: "2027-07-02", localTime: "16:30" },
+      { kind: "SPRINT", localDate: "2027-07-03", localTime: "12:00" },
+      { kind: "QUALIFYING", localDate: "2027-07-03", localTime: "16:00" },
+      { kind: "RACE", localDate: "2027-07-04", localTime: "15:00" },
+    ],
+    source: "Formula1.com y FIA",
+    checkedAt: "2026-12-25",
+  },
 };
 
 export interface ResolvedSession {

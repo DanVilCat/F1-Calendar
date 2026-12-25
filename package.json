@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test src/lib/time.test.ts src/data/circuitDetails.test.ts"
+    "test": "tsx --test src/lib/time.test.ts src/data/circuitDetails.test.ts src/data/calendar2027.test.ts"
   },
   "dependencies": {
     "@fontsource/bebas-neue": "^5.1.0",

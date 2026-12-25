@@ -55,3 +55,9 @@ o abre el sitio en una ventana de incógnito.
 - Tests de la conversión horaria: `npm test`.
 - La presentación (`CircuitScene`) es una escena que se fija al hacer scroll: las letras del nombre se desvanecen y se dibuja la silueta del circuito; después la página continúa con normalidad. Con "reducir movimiento" se ve el nombre y el mapa uno tras otro, sin animación.
 - En las páginas de circuito, la cabecera añade a la derecha "‹ CALENDARIO | CIRCUITO". Al pulsar "Calendario" se vuelve al apartado de calendario de la portada con la pantalla de carga.
+
+## Cuenta atrás a la próxima carrera
+
+- `NextRaceWidget` (cabecera de la sección de circuitos de la portada) cuenta hacia la salida de la próxima carrera y avanza sola a lo largo de la temporada. Marca "carrera en curso" durante dos horas y al acabar el campeonato muestra "Temporada finalizada".
+- Usa la hora real de salida de las 24 carreras (`raceTime` y `timeZone` en `calendar2027.ts`, fuente: tabla de la FIA). `calendar2027.test.ts` comprueba las 24 contra la hora de Londres de esa tabla.
+- Si el circuito de la próxima carrera ya tiene página (`circuitDetails.ts`), el widget enlaza a ella.

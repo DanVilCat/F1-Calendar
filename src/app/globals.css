@@ -620,6 +620,11 @@ html[data-intro="mostrar"] .intro-linea {
 }
 
 .circuitos-cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px 56px;
     margin-bottom: 56px;
 }
 
@@ -1459,4 +1464,137 @@ html[data-carga] {
     content: "";
     pointer-events: none;
     background: var(--lineas-fondo);
+}
+
+/* ---------- Cuenta atrás a la próxima carrera ---------- */
+.proxima {
+    display: flex;
+    width: min(100%, 410px);
+    flex-direction: column;
+    padding: 24px 26px 20px;
+    border: 1px solid rgba(255, 255, 255, .06);
+    border-radius: 12px;
+    background: #1a1b25;
+    color: inherit;
+    text-decoration: none;
+    transition: transform .25s ease, border-color .25s ease, background .25s ease;
+}
+
+.proxima-enlace {
+    cursor: pointer;
+}
+
+.proxima-enlace:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 255, 255, .22);
+    background: #1e1f2b;
+}
+
+.proxima-enlace:hover .proxima-flecha {
+    color: #fff;
+    transform: translateX(4px);
+}
+
+.proxima .etiqueta {
+    margin: 0 0 16px;
+    font-size: 10px;
+    letter-spacing: 2.2px;
+}
+
+.proxima-nombre {
+    margin: 0;
+    font-family: 'Manrope', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -.6px;
+}
+
+.proxima-lugar {
+    margin: 6px 0 0;
+    color: var(--gris);
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.proxima-cuenta {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.proxima-numero {
+    display: block;
+    font-family: 'Bebas Neue', 'Manrope', sans-serif;
+    font-size: 58px;
+    line-height: .9;
+    letter-spacing: .5px;
+    font-variant-numeric: tabular-nums;
+}
+
+.proxima-unidad {
+    display: block;
+    margin-top: 6px;
+    color: var(--gris);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.proxima-curso {
+    margin: 22px 0 0;
+    color: var(--rojo);
+    font-family: 'Bebas Neue', 'Manrope', sans-serif;
+    font-size: 46px;
+    line-height: 1;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+}
+
+.proxima-pie {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, .1);
+    color: #d5d5d8;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.proxima-flecha {
+    flex: none;
+    color: rgba(255, 255, 255, .7);
+    transition: transform .25s ease, color .25s ease;
+}
+
+.proxima-hueco {
+    min-height: 202px;
+}
+
+@media (max-width: 700px) {
+    .proxima {
+        width: 100%;
+        padding: 22px 20px 18px;
+    }
+
+    .proxima-numero {
+        font-size: 50px;
+    }
+
+    .proxima-hueco {
+        min-height: 195px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .proxima-enlace:hover {
+        transform: none;
+    }
 }
