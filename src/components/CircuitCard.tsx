@@ -43,6 +43,7 @@ export function CircuitCard({ gp }: { gp: GrandPrix }) {
       <Link
         href={`/circuitos/${gp.slug}`}
         className="circuito circuito-enlace"
+        data-slug={gp.slug}
         aria-label={`${etiqueta}. Ver horarios y datos del circuito`}
       >
         {contenido}
@@ -51,7 +52,7 @@ export function CircuitCard({ gp }: { gp: GrandPrix }) {
   }
 
   return (
-    <article className="circuito" aria-label={etiqueta}>
+    <article className="circuito" data-slug={gp.slug} aria-label={etiqueta}>
       {contenido}
     </article>
   );

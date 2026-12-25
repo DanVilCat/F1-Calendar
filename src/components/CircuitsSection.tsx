@@ -2,6 +2,7 @@ import { GRANDS_PRIX_2027, raceStartUtc } from "@/data/calendar2027";
 import { CIRCUIT_DETAILS } from "@/data/circuitDetails";
 import { CircuitCard } from "./CircuitCard";
 import { NextRaceWidget, type CarreraWidget } from "./NextRaceWidget";
+import { RevelarTarjetas } from "./RevelarTarjetas";
 
 export function CircuitsSection() {
   // Datos de las 24 carreras para la cuenta atrás (se calcula la hora real de salida de cada una).
@@ -31,6 +32,7 @@ export function CircuitsSection() {
           <NextRaceWidget carreras={carreras} />
         </header>
 
+        <RevelarTarjetas />
         <div className="circuitos-rejilla">
           {GRANDS_PRIX_2027.map((gp) => (
             <CircuitCard key={gp.slug} gp={gp} />

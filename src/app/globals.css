@@ -619,13 +619,44 @@ html[data-intro="mostrar"] .intro-linea {
     margin: 0 auto;
 }
 
+/* Misma rejilla (columnas y separación) que las tarjetas de abajo: el widget mide
+   exactamente una columna y queda justo encima de la última tarjeta de la primera fila. */
 .circuitos-cabecera {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 40px 56px;
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: end;
+    gap: 40px 22px;
     margin-bottom: 56px;
+}
+
+.circuitos-intro {
+    grid-column: 1 / -1;
+}
+
+.circuitos-cabecera .proxima {
+    grid-column: -2 / -1;
+}
+
+@media (min-width: 560px) {
+    .circuitos-cabecera {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 900px) {
+    .circuitos-cabecera {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .circuitos-intro {
+        grid-column: 1 / -2;
+    }
+}
+
+@media (min-width: 1280px) {
+    .circuitos-cabecera {
+        grid-template-columns: repeat(4, 1fr);
+    }
 }
 
 .circuitos-cabecera h2 {
@@ -1469,7 +1500,8 @@ html[data-carga] {
 /* ---------- Cuenta atrás a la próxima carrera ---------- */
 .proxima {
     display: flex;
-    width: min(100%, 410px);
+    width: 100%;
+    min-width: 0;
     flex-direction: column;
     padding: 24px 26px 20px;
     border: 1px solid rgba(255, 255, 255, .06);
@@ -1527,7 +1559,7 @@ html[data-carga] {
 .proxima-numero {
     display: block;
     font-family: 'Bebas Neue', 'Manrope', sans-serif;
-    font-size: 58px;
+    font-size: clamp(40px, 3.6vw, 56px);
     line-height: .9;
     letter-spacing: .5px;
     font-variant-numeric: tabular-nums;
@@ -1562,9 +1594,9 @@ html[data-carga] {
     padding-top: 14px;
     border-top: 1px solid rgba(255, 255, 255, .1);
     color: #d5d5d8;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: 1.2px;
+    letter-spacing: 1px;
     text-transform: uppercase;
 }
 
@@ -1596,5 +1628,24 @@ html[data-carga] {
 @media (prefers-reduced-motion: reduce) {
     .proxima-enlace:hover {
         transform: none;
+    }
+}
+
+/* ---------- Aparición de las tarjetas al hacer scroll ---------- */
+@media (prefers-reduced-motion: no-preference) {
+    /* data-js lo pone el script del <head>; sin JavaScript las tarjetas se ven siempre. */
+    html[data-js] .circuito:not(.visible) {
+        opacity: 0;
+    }
+
+    .circuito.visible:not(.sin-animacion) {
+        animation: tarjeta-entrada .85s cubic-bezier(.22, 1, .36, 1) var(--retardo, 0ms) backwards;
+    }
+}
+
+@keyframes tarjeta-entrada {
+    from {
+        opacity: 0;
+        transform: translateY(32px);
     }
 }

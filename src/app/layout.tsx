@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#111217", colorScheme: "dark" };
 
 
-const scriptIntro = `(function(){try{var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r){document.documentElement.setAttribute('data-intro','mostrar');}}catch(e){}})();`;
+const scriptIntro = `(function(){try{document.documentElement.setAttribute('data-js','1');var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r){document.documentElement.setAttribute('data-intro','mostrar');}}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

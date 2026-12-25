@@ -61,3 +61,9 @@ o abre el sitio en una ventana de incógnito.
 - `NextRaceWidget` (cabecera de la sección de circuitos de la portada) cuenta hacia la salida de la próxima carrera y avanza sola a lo largo de la temporada. Marca "carrera en curso" durante dos horas y al acabar el campeonato muestra "Temporada finalizada".
 - Usa la hora real de salida de las 24 carreras (`raceTime` y `timeZone` en `calendar2027.ts`, fuente: tabla de la FIA). `calendar2027.test.ts` comprueba las 24 contra la hora de Londres de esa tabla.
 - Si el circuito de la próxima carrera ya tiene página (`circuitDetails.ts`), el widget enlaza a ella.
+
+## Aparición de las tarjetas
+
+- `RevelarTarjetas` hace que las tarjetas de circuitos entren escalonadas al hacer scroll, una sola vez por visita (al volver a la portada desde otra página no se repite). Espera a que termine la pantalla de carga.
+- Con "reducir movimiento" o sin JavaScript las tarjetas se ven siempre. El script del `<head>` en `layout.tsx` marca `data-js` en `<html>`.
+- La cabecera de la sección usa la misma rejilla que las tarjetas: el widget mide exactamente una columna.
