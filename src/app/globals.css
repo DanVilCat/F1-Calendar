@@ -597,40 +597,8 @@ html[data-intro="mostrar"] .intro-linea {
 /* ---------- Sección de circuitos ---------- */
 .circuitos {
     position: relative;
-    isolation: isolate;
-    /* Recorta lo que se pinta dentro: el fondo fijo solo se ve en esta sección. */
-    clip-path: inset(0);
     padding: 110px 4.1% 90px;
     background: #0d0e14;
-}
-
-/* Fondo de la sección: sin líneas ni dirección (así no da sensación de que todo se mueve hacia un lado).
-   Un brillo muy suave arriba y un grano fino y quieto. Queda fijo a la pantalla; el contenido se
-   desplaza por encima. */
-.circuitos::before {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    content: "";
-    pointer-events: none;
-    background-color: #0d0e14;
-    background-image:
-        radial-gradient(ellipse 75% 60% at 50% 0%, rgba(255, 255, 255, .055), rgba(255, 255, 255, 0) 70%),
-        url("/img/grano.png");
-    background-size: auto, 256px 256px;
-}
-
-/* Unión con la portada: el grano aparece poco a poco, sin un borde marcado. */
-.circuitos::after {
-    position: absolute;
-    top: 0;
-    right: 0;
-    left: 0;
-    z-index: -1;
-    height: 200px;
-    content: "";
-    pointer-events: none;
-    background: linear-gradient(to bottom, #0d0e14, rgba(13, 14, 20, 0));
 }
 
 .circuitos-contenido {

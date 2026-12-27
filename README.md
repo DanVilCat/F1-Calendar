@@ -70,4 +70,4 @@ o abre el sitio en una ventana de incógnito.
 
 ## Fondo de la sección de circuitos
 
-- Un brillo suave arriba y un grano fino y quieto (`public/img/grano.png`), fijos a la pantalla; sin líneas ni dirección. Las páginas de circuito conservan sus líneas inclinadas (`--lineas-fondo`).
+- Azul oscuro liso (`#0d0e14`), el mismo color con el que termina el degradado de la portada. Las páginas de circuito conservan sus líneas inclinadas fijas (`--lineas-fondo`).
