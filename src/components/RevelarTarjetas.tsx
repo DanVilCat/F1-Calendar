@@ -9,15 +9,24 @@ const useEfectoTemprano = typeof window !== "undefined" ? useLayoutEffect : useE
 
 /**
  * Hace que las tarjetas de circuitos vayan apareciendo al hacer scroll, la primera vez.
+ * La primera fila no se anima.
  * - Las que entran a la vez en pantalla lo hacen escalonadas (izquierda a derecha, fila a fila).
  * - Espera a que termine la pantalla de carga antes de empezar.
  * - Con "reducir movimiento" no hace nada (las tarjetas se ven siempre).
  */
 export function RevelarTarjetas() {
-  // Antes de pintar: las que ya se vieron se muestran directamente, sin animación.
+  // Antes de pintar: la primera fila y las que ya se vieron se muestran directamente, sin animación.
   useEfectoTemprano(() => {
-    document.querySelectorAll<HTMLElement>(".circuito").forEach((el) => {
-      if (el.dataset.slug && reveladas.has(el.dataset.slug)) el.classList.add("visible", "sin-animacion");
+    const tarjetas = Array.from(document.querySelectorAll<HTMLElement>(".circuito"));
+    if (tarjetas.length === 0) return;
+    const filaSuperior = tarjetas[0].offsetTop;
+    tarjetas.forEach((el) => {
+      const primeraFila = Math.abs(el.offsetTop - filaSuperior) < 8;
+      const yaVista = el.dataset.slug ? reveladas.has(el.dataset.slug) : false;
+      if (primeraFila || yaVista) {
+        el.classList.add("visible", "sin-animacion");
+        if (el.dataset.slug) reveladas.add(el.dataset.slug);
+      }
     });
   }, []);
 

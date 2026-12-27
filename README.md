@@ -64,6 +64,10 @@ o abre el sitio en una ventana de incógnito.
 
 ## Aparición de las tarjetas
 
-- `RevelarTarjetas` hace que las tarjetas de circuitos entren escalonadas al hacer scroll, una sola vez por visita (al volver a la portada desde otra página no se repite). Espera a que termine la pantalla de carga.
+- `RevelarTarjetas` hace que las tarjetas de circuitos (salvo la primera fila) entren escalonadas al hacer scroll, una sola vez por visita (al volver a la portada desde otra página no se repite). Espera a que termine la pantalla de carga.
 - Con "reducir movimiento" o sin JavaScript las tarjetas se ven siempre. El script del `<head>` en `layout.tsx` marca `data-js` en `<html>`.
 - La cabecera de la sección usa la misma rejilla que las tarjetas: el widget mide exactamente una columna.
+
+## Fondo de la sección de circuitos
+
+- Un brillo suave arriba y un grano fino y quieto (`public/img/grano.png`), fijos a la pantalla; sin líneas ni dirección. Las páginas de circuito conservan sus líneas inclinadas (`--lineas-fondo`).

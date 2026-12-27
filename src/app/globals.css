@@ -604,14 +604,33 @@ html[data-intro="mostrar"] .intro-linea {
     background: #0d0e14;
 }
 
-/* Las líneas quedan fijas a la pantalla; el contenido se desplaza por encima. */
+/* Fondo de la sección: sin líneas ni dirección (así no da sensación de que todo se mueve hacia un lado).
+   Un brillo muy suave arriba y un grano fino y quieto. Queda fijo a la pantalla; el contenido se
+   desplaza por encima. */
 .circuitos::before {
     position: fixed;
     inset: 0;
     z-index: -1;
     content: "";
     pointer-events: none;
-    background: var(--lineas-fondo);
+    background-color: #0d0e14;
+    background-image:
+        radial-gradient(ellipse 75% 60% at 50% 0%, rgba(255, 255, 255, .055), rgba(255, 255, 255, 0) 70%),
+        url("/img/grano.png");
+    background-size: auto, 256px 256px;
+}
+
+/* Unión con la portada: el grano aparece poco a poco, sin un borde marcado. */
+.circuitos::after {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: -1;
+    height: 200px;
+    content: "";
+    pointer-events: none;
+    background: linear-gradient(to bottom, #0d0e14, rgba(13, 14, 20, 0));
 }
 
 .circuitos-contenido {
@@ -1636,6 +1655,29 @@ html[data-carga] {
     /* data-js lo pone el script del <head>; sin JavaScript las tarjetas se ven siempre. */
     html[data-js] .circuito:not(.visible) {
         opacity: 0;
+    }
+
+    /* La primera fila (1, 2, 3 o 4 tarjetas según las columnas) no se anima: se ve siempre. */
+    html[data-js] .circuito:nth-child(-n + 1) {
+        opacity: 1;
+    }
+
+    @media (min-width: 560px) {
+        html[data-js] .circuito:nth-child(-n + 2) {
+            opacity: 1;
+        }
+    }
+
+    @media (min-width: 900px) {
+        html[data-js] .circuito:nth-child(-n + 3) {
+            opacity: 1;
+        }
+    }
+
+    @media (min-width: 1280px) {
+        html[data-js] .circuito:nth-child(-n + 4) {
+            opacity: 1;
+        }
     }
 
     .circuito.visible:not(.sin-animacion) {
