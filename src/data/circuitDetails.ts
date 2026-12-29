@@ -228,6 +228,26 @@ export const CIRCUIT_DETAILS: Record<string, CircuitDetail> = {
     source: "Formula1.com y FIA",
     checkedAt: "2026-12-25",
   },
+  austria: {
+    slug: "austria",
+    timeZone: "Europe/Vienna",
+    laps: 71,
+    lapLengthKm: 4.326,
+    // Dossier de prensa de la FIA (Red Bull Ring) y Honda: 4,326 km x 71 vueltas = 307,146 km.
+    // Otras fuentes dan entre 306,452 y 307,020 km porque arrastran la longitud antigua (4,318 km).
+    raceDistanceKm: 307.146,
+    corners: 10,
+    firstGrandPrix: 1970, // primer GP en este emplazamiento (entonces, Österreichring)
+    sessions: [
+      { kind: "FP1", localDate: "2027-07-09", localTime: "13:30" },
+      { kind: "FP2", localDate: "2027-07-09", localTime: "17:00" },
+      { kind: "FP3", localDate: "2027-07-10", localTime: "12:30" },
+      { kind: "QUALIFYING", localDate: "2027-07-10", localTime: "16:00" },
+      { kind: "RACE", localDate: "2027-07-11", localTime: "15:00" },
+    ],
+    source: "Formula1.com y FIA",
+    checkedAt: "2026-12-29",
+  },
 };
 
 export interface ResolvedSession {

@@ -88,6 +88,14 @@ const ESPERADO: Record<string, Esperado[]> = {
     { kind: "QUALIFYING", uk: "Sat 3 Jul, 16:00", madrid: "17:00", diaMadrid: "2027-07-03" },
     { kind: "RACE", uk: "Sun 4 Jul, 15:00", madrid: "16:00", diaMadrid: "2027-07-04" },
   ],
+  // Austria está en la misma zona horaria que Madrid: la hora local y la española coinciden.
+  austria: [
+    { kind: "FP1", uk: "Fri 9 Jul, 12:30", madrid: "13:30", diaMadrid: "2027-07-09" },
+    { kind: "FP2", uk: "Fri 9 Jul, 16:00", madrid: "17:00", diaMadrid: "2027-07-09" },
+    { kind: "FP3", uk: "Sat 10 Jul, 11:30", madrid: "12:30", diaMadrid: "2027-07-10" },
+    { kind: "QUALIFYING", uk: "Sat 10 Jul, 15:00", madrid: "16:00", diaMadrid: "2027-07-10" },
+    { kind: "RACE", uk: "Sun 11 Jul, 14:00", madrid: "15:00", diaMadrid: "2027-07-11" },
+  ],
   "arabia-saudi": [
     { kind: "FP1", uk: "Fri 19 Mar, 13:30", madrid: "14:30", diaMadrid: "2027-03-19" },
     { kind: "FP2", uk: "Fri 19 Mar, 17:00", madrid: "18:00", diaMadrid: "2027-03-19" },
